@@ -49,9 +49,7 @@ function build() {
 }
 
 export function start() {
-  const cv = $('#board'), forced = new URLSearchParams(location.search).get('board') === '1', probe = document.createElement('canvas').getContext('webgl2'), card = probe && String(probe.getParameter(probe.getExtension('WEBGL_debug_renderer_info')?.UNMASKED_RENDERER_WEBGL ?? probe.RENDERER)); probe?.getExtension('WEBGL_lose_context')?.loseContext();
-  // without a graphics card the page is smoother with no 3D at all
-  if (!probe || !forced && /swiftshader|llvmpipe|software|basic render/i.test(card)) throw Error('no fast 3D here, showing the page without the board');
+  const cv = $('#board');
   const r = new WebGLRenderer({canvas:cv, alpha:true, antialias:true}); r.toneMapping = ACESFilmicToneMapping; r.toneMappingExposure = .95; r.shadowMap.enabled = true; r.shadowMap.type = VSMShadowMap;
   const scene = new Scene(), cam = new PerspectiveCamera(22, 1, .1, 100); cam.position.z = 5/Math.tan(11*PI/180);
   const room = new Scene(), box = (w, h, x, y, z, col, k) => { const m = new Mesh(new PlaneGeometry(w, h), new MeshBasicMaterial({color:col, side:DoubleSide})); m.material.color.multiplyScalar(k); m.position.set(x, y, z); m.lookAt(0, 0, 0); room.add(m); };
@@ -78,9 +76,10 @@ export function start() {
     const fx = c(.135, .5), fl = S*c(.36, .42), stand = {sh:.16, doc:ph ? J.faqTop + H*.33 : J.faqList + H*.27, ...(ph ? {} : {pin:.47})};
     C = [p(T.toolkit, c(.875, .31), 0, S*c(.355, .3), Q, 0, c(Q, 0), {sh:.16, page:c(.785, .175)}), p(T.sheet, c(.875, .31), 0, S*c(.355, .3), Q, 0, c(Q, 0), {sh:.16, page:c(.785, .175)}),
       p(T.about - H*.05, c(.6, .52), 0, S*c(.4, .46), .3, .5, 0, {doc:H*.365, sh:.75, lit:.55}), p(T.about + H*.75, c(.6, .52), 0, S*c(.4, .46), .3, .5, 0, {doc:H*.365, sh:.75, lit:.55}),
-      p(T.about + H*.77, fx, 0, fl, Q, 0, c(Q - .14, .12), stand), ...(ph ? [p(T.faq + H*.7, fx, 0, fl, Q, 0, -.06, stand), p(T.faq + H*.75, -.6, .8, S*.4, .3, -.5, 0)] : [p(T.faq + H*.25, fx, 0, fl, Q, 0, Q, stand), p(T.faq + H*.9, fx, 0, fl, Q, 0, Q + .14, stand), p(T.shrink, fx, 0, fl, Q, 0, Q, stand)]),
+      p(T.about + H*.77, fx, 0, fl, Q, 0, c(Q - .14, .12), stand), ...(ph ? [p(T.faq + H*.7, fx, 0, fl, Q, 0, -.06, stand), p(T.faq + H*.75, -.6, .8, S*.4, .3, -.5, 0)] : [p(T.faq + H*.25, fx, 0, fl, Q, 0, Q, stand), p((T.faq + H*.25 + T.shrink)/2, fx, 0, fl, Q, 0, Q + .14, stand), p(T.shrink, fx, 0, fl, Q, 0, Q, stand)]),
       p(T.shrink + 500, c(.375, .5), c(.83, .8), S*c(.29, .42), .3, -.34, 0, {sh:0}), p(T.board, c(.375, .5), c(.83, .8), S*c(.29, .42), .3, -.34, 0, {sh:0, pick:1}), p(T.board + 250, c(.375, .5), c(.83, .8), S*c(.29, .42), .3, -.34, 0, {sh:0, pick:1}), p(T.aside, c(.795, .5), c(.55, .4), S*c(.345, .44), .2, -.12, 0, {sh:0, pick:1}), p(T.zoom + 150, c(.795, .5), c(.55, .4), S*c(.345, .44), .2, -.12, 0, {sh:0, pick:1}),
       p(T.zoom + 420, c(.7, .5), c(.6, .5), S*.3, .22, .2, 0, {sh:0}), p(T.contact, c(.47, .5), c(.585, .64), S*c(.3, .46), .2, .42, 0, {sh:.7, lit:1}), p(T.foot, c(.47, .5), c(.585, .64), S*c(.3, .46), .2, .42, 0, {sh:.7, lit:1}), p(T.foot + H*.38, .7, -.25, S*.3, .2, .42, 0, {lit:1, sh:0}), p(T.foot + H*.4, c(.807, .78), 1.4, S*c(.377, .36), -Q, 0, Q - .1, {sh:0, wall:.6}), p(T.foot + H, c(.807, .78), c(.617, .7), S*c(.377, .36), -Q, 0, Q - .13, {sh:0, wall:.6})];
+    for (const L of [K, C]) L.forEach((k, i) => { if (i) k.y = Math.max(k.y, L[i - 1].y); });   // in order on any screen, or the board would jump
   }
   lay(); addEventListener('measured', lay);
 
@@ -104,7 +103,7 @@ export function start() {
     const T = J.T, u = clamp((y - T.light - H*.65)/(T.toolkit - T.light - H*.65)), rise = clamp((y - T.toolkit)/(H*.5)), turn = mix(-.12, .52, u), A = Math.atan(J.slope/W), roll = Math.atan(Math.sin(-LEAN)*Math.tan(turn)) - A, yaw = turn - Q, len = S*(J.ph ? .44 : .3), k = len/(HALF*2), cx = mix(J.ph ? .2 : .3, J.ph ? .7 : .765, u)*W + rise*W*.02, cy = J.ty + J.slope*cx/W;
     pt.set(-.72*Math.cos(yaw), -.162, .72*Math.sin(yaw)).applyEuler(eu.set(LEAN, 0, roll)); const far = 1 - k*pt.z/(cam.position.z*H/10), d = .062*k;
     return {len, el:LEAN, yaw, roll, sh:0, lit:0, pick:0, wall:0, x:W/2 + (cx - W/2)*far - k*pt.x + d*Math.sin(A), v:H/2 + (cy - H/2)*far + k*pt.y - d*Math.cos(A)}; }
-  let last = 0, on1 = -1, on2 = 0, roll0 = document.documentElement.classList.contains('intro') ? 1 : 0;
+  let last = 0, on1 = -1, on2 = 0, roll0 = J.y < J.H*.5 ? 1 : 0;
   function draw(t) {
     requestAnimationFrame(draw); const dt = Math.min(.1, (t - last)/1000); last = t; if ($('dialog[open]')) return;
     const y = J.y, T = J.T, w1 = y > T.light + H*.62 ? 1 : 0, w2 = y > T.toolkit + H*.48 ? 1 : 0;

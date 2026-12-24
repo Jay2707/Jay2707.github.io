@@ -6,7 +6,7 @@ const PROOF = [
   ['GenAI Exchange Hackathon','Went in alone with StadiumPulse.','It finished in the top 2% of about 42,000 people.','Google and Hack2Skill, Jul 2026'],
   ['Build with AI: Code for Communities','A warning desk for smoke that crosses borders.','Local reports are checked, and a person approves every alert.','Clean air track, Aug 2026'],
   ['Smart VIT Hackathon','CROPIC, with Team Infinity.','Crop evidence that insurance claims can rely on.','2026'],
-  ['ICPC Huawei Challenge','One hard problem, on my own.','Solved for on Codeforces.','Solo, Dec 2026']];
+  ['ICPC Huawei Challenge','One hard problem, on my own.','Entered on Codeforces.','Solo, Dec 2026']];
 const FACTS = [['Studying',['B.Tech CSE (AI-ML), VIT Bhopal University']],['Internships',['InAmigos Foundation, data analytics and web development','VOIS internship, completed','Emerging Technologies, 4 weeks, Edunet Foundation with AICTE and IBM SkillsBuild']],['Certificates',['AI-ML, VITyarthi','Python Programming, VITyarthi']],['Club',['UI/UX Club, PR and outreach']]];
 const TILES = ['Work','Work','Proof','Proof','Services','Toolkit','FAQ','Your build'];
 
@@ -39,7 +39,7 @@ function measure() {
   sheetH = inner.offsetHeight; figH = fig.offsetHeight; revH = quotes.offsetHeight + (ph ? figH + H*.12 : 0);
   xEnd = mid.at(-1) + items.at(-1).offsetWidth/2 + W*.62;
   T = {top:0}; T.work = H*1.1; T.proof = T.work + (ph ? 470 : 680)*items.length; T.rev = T.proof + H*1.1; T.steps = T.rev + revH + H*.95; T.light = T.steps + 1300; T.toolkit = T.light + H*.65 + 1400; T.sheet = T.toolkit + H*1.6; JAY.slope = ph ? W*.5 : H*.51; L.light.style.setProperty('--sl', JAY.slope + 'px'); T.about = T.sheet + H*.55; T.faq = T.about + $('.faq').offsetTop - H*.02; T.shrink = T.about + sheetH - H; T.board = T.shrink + 900; T.aside = T.board + 900; T.zoom = T.aside + 1100; T.contact = T.zoom + 1000; T.foot = T.contact + H*.45; end = T.foot + H;
-  document.body.style.height = end + H + 'px'; JAY.T = T; JAY.faqTop = $('.faq').offsetTop; JAY.faqList = $('.faq ol').getBoundingClientRect().top - $('.faq').getBoundingClientRect().top + JAY.faqTop; JAY.sheetH = sheetH;
+  document.body.style.height = end + H + 'px'; JAY.T = T; JAY.faqTop = $('.faq').offsetTop; JAY.faqList = $('.faq ol').offsetTop; JAY.sheetH = sheetH;
   const w = W*(ph ? .2 : .186), h = w*(ph ? 1.6 : .625), gx = W*(ph ? .035 : .0305), left = (W - 4*w - 3*gx)/2, top = H*(ph ? .19 : .182); G = i => [left + (i % 4)*(w + gx), top + (i > 3)*(h + H*(ph ? .045 : .07)), w, h];
   const rw = W*(ph ? .105 : .107), rg = W*.0135, rh = rw*h/w; Rw = i => [(W - 8*rw - 7*rg)/2 + i*(rw + rg), H*.18, rw, rh];
   if (keep && keep !== 'top') { scrollTo({top:T[keep] + part*H, behavior:'instant'}); cur = scrollY; }
@@ -62,7 +62,7 @@ function frame(t) {
   if (on('rev', y > T.rev && y < T.steps + H*.5)) { const r = y - T.rev, out = Math.max(0, y - (T.steps - H*.35));
     if (ph) { put(tag, 0, H*1.02 - r); put(fig, 0, H*1.08 - r); put(quotes, 0, H*1.18 + figH - r); } else { put(tag, 0, H*1.02 - r); const fy = Math.max(H*.255, H*1.1 - r*.9); put(fig, 0, fy - out, ` scale(${mix(1, .62, pr(fy, H*.255, H*.9))})`); put(quotes, 0, H*1.12 - r); } }
   // three services: the board slides along the line
-  if (on('steps', y > T.steps - H*.5 && y < T.toolkit + H*.6)) { put(stepBox, 0, (1 - ease(pr(y, T.steps - H*.5, T.steps + H*.05)))*H*.55); const s = pr(y, T.steps + 100, T.light - 150); steps.forEach((e, i) => e.classList.toggle('on', Math.floor(s*2.999) === i)); JAY.s = s; }
+  if (on('steps', y > T.steps - H*.5 && y < T.toolkit + H*.6)) { put(stepBox, 0, (1 - ease(pr(y, T.steps - H*.5, T.steps + H*.05)))*H*.55); const s = pr(y, T.steps + 100, T.light - 150); steps.forEach((e, i) => e.classList.toggle('on', Math.floor(s*2.999) === i)); }
   // the white page comes up as a slope, waits for the board to grind down it, then fills the screen
   const up = ease(pr(y, T.light, T.light + H*.65)), full = ease(pr(y, T.toolkit, T.toolkit + H*.75)); JAY.ty = mix(mix(H, H*(ph ? .315 : .41), up), -H*(ph ? .04 : .3), full);
   if (on('light', y > T.light && y < T.about + H*.1)) put(L.light, 0, JAY.ty);
@@ -78,7 +78,7 @@ function frame(t) {
   const f = Math.max(0, y - T.foot), b8 = box(7), sx = b8[2]/W, cy = mix(b8[1], 0, z);
   if (on('street', y > T.zoom - 250)) { put(L.street, b8[0], b8[1] - f, ` scale(${sx})`); L.street.style.clipPath = `inset(0 0 ${Math.max(0, H - b8[3]/sx)*(1 - z)}px 0)`; L.street.style.opacity = pr(y, T.zoom - 250, T.zoom); }
   if (on('next', y > T.zoom - 100 && f < H)) { put(L.next, b8[0], cy - f, ` scale(${sx})`); L.next.style.opacity = pr(y, T.zoom - 100, T.zoom + 150); }
-  root.classList.toggle('away', f > H*.25 && f < H*.8); root.classList.toggle('atfoot', f >= H*.8); JAY.f = f; if (on('foot', f > 0)) put(L.foot, 0, -f);
+  root.classList.toggle('away', f > H*.25 && f < H*.8); root.classList.toggle('atfoot', f >= H*.8); if (on('foot', f > 0)) put(L.foot, 0, -f);
   base.classList.toggle('off', y > H*.08);
   const at = nav.findLast(e => y >= T[e.hash.slice(1)] - H*.3 + (e.hash === '#proof' ? H*.3 : 0)), h = at?.hash || ''; if (h !== hot) { hot = h; nav.forEach(e => e === at ? e.setAttribute('aria-current', 'true') : e.removeAttribute('aria-current')); }
 }
@@ -87,17 +87,21 @@ const SPOT = {top:() => 0, work:() => T.work + H*.06, proof:() => T.proof + H*.5
 const go = h => { const f = SPOT[h.slice(1)]; if (f) scrollTo({top:f(), behavior:'instant'}); return !!f; };
 const menu = $('.menu'), open = v => { root.classList.toggle('menu-open', v); menu.setAttribute('aria-expanded', v); menu.textContent = v ? 'Close ×' : 'Menu ↓'; };
 menu.addEventListener('click', () => open(!root.classList.contains('menu-open'))); addEventListener('keydown', e => { if (e.key === 'Escape') open(false); });
-addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (a) open(false); if (a && go(a.hash)) { e.preventDefault(); history.replaceState(null, '', a.hash === '#top' ? '#' : a.hash); } });
+addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (a) open(false); if (a && go(a.hash)) { e.preventDefault(); history.replaceState(null, '', a.hash === '#top' ? '#' : a.hash); const s = $(a.hash); s.tabIndex = -1; setTimeout(() => s.focus({preventScroll:true}), 900); } });
 items.forEach((e, i) => e.addEventListener('focusin', () => { if ($('button', e).matches(':focus-visible')) scrollTo({top:T.work + (mid[i] - mid[0])/(xEnd - mid[0])*(T.proof - T.work), behavior:'instant'}); }));
 /* pictures follow the mouse on the first page */
 let lx = 0, ly = 0, nth = 0; addEventListener('pointermove', e => { if (e.pointerType !== 'mouse' || cur > H*.3 || Math.hypot(e.clientX - lx, e.clientY - ly) < 90 || root.classList.contains('intro')) return; lx = e.clientX; ly = e.clientY; const i = new Image(); i.src = `img/${PROJECTS[nth++ % PROJECTS.length].id}.webp`; i.alt = ''; i.style.cssText = `left:${lx - 128}px;top:${ly + cur - 80}px`; i.onanimationend = () => i.remove(); $('.trail').append(i); });
 
 /* the name lights up small in the middle, then grows into place while the board rolls in */
-const name = $('h1'), word = name.textContent, intro = root.classList.contains('intro'); if (intro) { name.innerHTML = [...word].map(c => `<i>${c}</i>`).join(''); $$('i', name).forEach((e, i) => setTimeout(() => e.classList.add('on'), 60 + i*65)); }
+const name = $('h1'), word = name.textContent; if (scrollY > 9) root.classList.remove('intro'); const intro = root.classList.contains('intro'); if (intro) { name.innerHTML = [...word].map(c => `<i>${c}</i>`).join(''); $$('i', name).forEach((e, i) => setTimeout(() => e.classList.add('on'), 60 + i*65)); }
 const wait = ms => new Promise(r => setTimeout(r, ms));
+/* without a graphics card the page is smoother with no 3D at all; ?board=1 shows it anyway */
+function fast3D() { const g = document.createElement('canvas').getContext('webgl2'); if (!g) return false; const x = g.getExtension('WEBGL_debug_renderer_info'), card = String(g.getParameter(x ? x.UNMASKED_RENDERER_WEBGL : g.RENDERER)); g.getExtension('WEBGL_lose_context')?.loseContext(); return /[?&]board=1\b/.test(location.search) || !/swiftshader|llvmpipe|software|basic render/i.test(card); }
+const noBoard = e => { console.warn(e.message); root.classList.add('noboard'); };
 document.fonts.ready.then(async () => {
-  measure(); addEventListener('resize', measure); if (location.hash) go(location.hash); cur = scrollY; requestAnimationFrame(frame);
-  await Promise.all([wait(intro ? 1150 : 0), Promise.race([import('./board.js').then(m => m.start()).catch(e => { console.warn(e.message); document.documentElement.classList.add('noboard'); }), wait(4000)])]);
+  measure(); addEventListener('resize', () => { if (innerWidth !== W || $('.stage').clientHeight !== H) measure(); });   // a phone's address bar also fires this
+  const again = performance.getEntriesByType('navigation')[0]?.type !== 'navigate'; if (location.hash && !(again && scrollY)) go(location.hash); cur = scrollY; requestAnimationFrame(frame);
+  await Promise.all([wait(intro ? 1150 : 0), fast3D() ? Promise.race([import('./board.js').then(m => m.start()).catch(noBoard), wait(1500)]) : noBoard(Error('no fast 3D here, showing the page without the board'))]);
   name.textContent = word; root.classList.remove('intro'); root.classList.add('ready');
 });
 })();
