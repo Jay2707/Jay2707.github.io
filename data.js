@@ -1,47 +1,54 @@
-/* Everything the site says about me. Edit the words here; nothing else needs to change. */
-const GH = 'https://github.com/Jay2707/', EMAIL = 'jay27071011@gmail.com', LINKEDIN = 'https://www.linkedin.com/in/jay-prajapati-69884b377/';
+/* Projects, tools and path. The words on the other pages are in index.html. */
+const GH = 'https://github.com/Jay2707/';
 const PROJECTS = [
-  {id:'stadiumpulse', title:'StadiumPulse', kind:'AI assistant', stack:'Next.js, Gemini, Groq', y:2026, m:7, color:'#1d2f4e', ink:'#efe3c9',
+  {id:'stadiumpulse', title:'StadiumPulse', kind:'AI assistant', stack:'Next.js, Gemini, Groq', y:2026, m:7,
    text:'One AI assistant for a World Cup stadium. Fans, volunteers and staff each get their own role, and it still answers when the AI services are down. Built solo for the GenAI Exchange Hackathon.',
    points:['Six roles share a single API route','Tries Gemini, then Groq, then a built-in answer','25 passing tests; gate and shuttle numbers are simulated'],
    links:[['Open the live app','https://stadium-pulse-8.vercel.app/'],['View on GitHub',GH+'Stadium-Pulse']]},
-  {id:'brics', title:'BRICS Climate', kind:'Early-warning web app', stack:'React, TypeScript, MySQL', y:2026, m:8, color:'#1d423f', ink:'#e7d2a6',
+  {id:'brics', title:'BRICS Climate', kind:'Early-warning web app', stack:'React, TypeScript, MySQL', y:2026, m:8,
    text:'A warning desk for smoke and bad air that crosses borders. Local reports are checked, turned into a briefing, and sent only after a person approves them. A hackathon prototype.',
    points:['Five cities and five roles, checked on the server','No alert goes out without a recorded approval','Typed from the database to the screen'],
    links:[['View on GitHub',GH+'brics-climate-intelligence']]},
-  {id:'agriculture', title:'Precision Agriculture', kind:'Plant health web app', stack:'React, Express, MySQL', y:2026, m:9, color:'#38462a', ink:'#eee6c8',
+  {id:'agriculture', title:'Precision Agriculture', kind:'Plant health web app', stack:'React, Express, MySQL', y:2026, m:9,
    text:'Upload a photo of a sick plant, find out what is wrong and how to treat it. A university project by a team of six, started from a credited open-source app.',
    points:['Plant.id identifies the disease from the photo','A language model writes natural and organic treatments','Includes a voice assistant and a weather dashboard'],
    links:[['View on GitHub',GH+'Precision-Agriculture']]},
-  {id:'edusimplify', title:'EduSimplify AI', kind:'Study assistant', stack:'IBM watsonx, Express', y:2026, m:9, color:'#3a3557', ink:'#e8dcc0',
+  {id:'edusimplify', title:'EduSimplify AI', kind:'Study assistant', stack:'IBM watsonx, Express', y:2026, m:9,
    text:'Paste in a hard piece of course text and get it back at the level you need, from elementary school to graduate. It then quizzes you on what you read.',
    points:['Five education levels','Writes multiple-choice questions from the simplified text','Caches access tokens and limits requests to keep costs down'],
    links:[['View on GitHub',GH+'CourseContentSimplificationAgent']]},
-  {id:'fintrack', title:'FinTrack', kind:'Desktop finance app', stack:'Java, Swing', y:2026, m:9, color:'#ecdfc2', ink:'#23483f',
+  {id:'fintrack', title:'FinTrack', kind:'Desktop finance app', stack:'Java, Swing', y:2026, m:9,
    text:'Tracks income, spending and budgets, and warns you the moment you go over a limit. Built for my Programming in Java course.',
    points:['A command line and a desktop app share the same logic','Budget alerts built with the observer pattern','Salted password hashing, and a simple forecast of next month'],
    links:[['View on GitHub',GH+'fintrack']]},
-  {id:'chatwithcode', title:'Chat with Code', kind:'Code search with AI', stack:'Python, LlamaIndex, Streamlit', y:2026, m:3, color:'#262b3f', ink:'#d98a57',
+  {id:'chatwithcode', title:'Chat with Code', kind:'Code search with AI', stack:'Python, LlamaIndex, Streamlit', y:2026, m:3,
    text:'Point it at a GitHub repository and ask questions about the code in plain English. It finds the right files first, then answers from them.',
    points:['Splits code by its structure, not by line count','Searches by meaning and answers with Qwen3-Coder','Checks each answer with Cleanlab Codex'],
    links:[['View on GitHub',GH+'Chat-with-Code']]},
-  {id:'jarvis', title:'Jarvis', kind:'Voice assistant', stack:'Python, OpenAI API', y:2025, m:11, color:'#5b2a33', ink:'#f0dfc5',
+  {id:'jarvis', title:'Jarvis', kind:'Voice assistant', stack:'Python, OpenAI API', y:2025, m:11,
    text:'Say its name and it wakes up. Jarvis opens websites, plays songs, reads the news and answers questions out loud.',
    points:['Listens for a wake word','Google speech recognition in, gTTS voice out','Hands open questions to the OpenAI API'],
    links:[['View on GitHub',GH+'Jarvis']]}
 ];
-const SECTIONS = [
-  {id:'projects', title:'Projects'},
-  {id:'about', title:'About', rows:[['Name','Jay Prajapati'],['Role','AI-ML Developer'],['Studying','B.Tech CSE (AI-ML), VIT Bhopal'],['From','Himatnagar, Gujarat'],['Focus','AI web apps, full stack'],['Off screen','Sketching, digital art, basketball, competitive coding']],
-   note:'I build AI web apps that keep working when the model doesn’t.'},
-  {id:'experience', title:'Experience', rows:[['Jul 2026','GenAI Exchange Hackathon, Google and Hack2Skill. Solo entry, top 2% of about 42,000'],['Aug 2026','Build with AI: Code for Communities, clean air track'],['2026','Smart VIT Hackathon, Team Infinity. CROPIC, crop evidence for insurance claims'],['Dec 2026','ICPC Huawei Challenge on Codeforces, solo'],['Club','UI/UX Club, PR and outreach team']],
-   note:'Four competitions this year and one college club.'},
-  {id:'education', title:'Education', rows:[['College','VIT Bhopal University'],['Degree','B.Tech, CSE (AI-ML)'],['Class of','2029'],['Coursework','Java and OOP, operating systems, digital logic, discrete mathematics']],
-   note:'Most of what I study ends up as a project on the shelf.'},
-  {id:'certifications', title:'Certifications', rows:[['Sep 2026','Internship in Emerging Technologies, 4 weeks. Agentic AI, cyber security and quantum computing'],['Issued by','Edunet Foundation with AICTE and IBM SkillsBuild'],['VITyarthi','AI-ML'],['VITyarthi','Python Programming'],['More','See them on LinkedIn',LINKEDIN]],
-   note:'Certificates from courses and training alongside my degree.'},
-  {id:'skills', title:'Toolkit', rows:[['Languages','Python, Java, C, C++, JavaScript, TypeScript'],['AI and ML','Gemini, Groq, OpenAI, watsonx, LlamaIndex, TensorFlow'],['Web','HTML, CSS, React, Next.js, Tailwind CSS, Framer Motion'],['Backend','Node.js, Express, REST APIs, SQL, MySQL'],['Tools','Git, GitHub, Vite, Vercel, Streamlit, IBM Cloud']],
-   note:'The languages and tools I work with.'},
-  {id:'contact', title:'Contact', rows:[['Email',EMAIL,'mailto:'+EMAIL],['LinkedIn','jay-prajapati',LINKEDIN],['GitHub','Jay2707',GH.slice(0,-1)]],
-   note:'Write to me about a project, a hackathon or an internship.'}
+const TOOLS = [
+  ['Languages','Python, Java, C, C++, JavaScript, TypeScript'],
+  ['AI and ML','Gemini, Groq, OpenAI, watsonx, LlamaIndex, TensorFlow'],
+  ['Web','HTML, CSS, React, Next.js, Tailwind CSS, Framer Motion'],
+  ['Backend','Node.js, Express, REST APIs, SQL, MySQL'],
+  ['Tools','Git, GitHub, Vite, Vercel, Streamlit, IBM Cloud']
+];
+const PATH = [
+  ['Experience',[
+    ['Dec 2026','ICPC Huawei Challenge','Solo, on Codeforces'],
+    ['Aug 2026','Build with AI: Code for Communities','Clean air track'],
+    ['Jul 2026','GenAI Exchange Hackathon','Google and Hack2Skill, solo'],
+    ['2026','Smart VIT Hackathon','CROPIC, crop evidence for insurance claims'],
+    ['Club','UI/UX Club','PR and outreach team']]],
+  ['Education',[
+    ['2029','B.Tech, CSE (AI-ML)','VIT Bhopal University'],
+    ['Study','Coursework','Java and OOP, operating systems, digital logic, discrete mathematics']]],
+  ['Certifications',[
+    ['Sep 2026','Internship in Emerging Technologies','4 weeks, Edunet Foundation with AICTE and IBM SkillsBuild'],
+    ['Course','AI-ML','VITyarthi'],
+    ['Course','Python Programming','VITyarthi']]]
 ];
