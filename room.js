@@ -22,7 +22,7 @@ const cards = SECTIONS.map((s, i) => {
   const c = h('div', 'card3'); c.dataset.i = i;
   for (let k = 0; k < SL; k++) {   // eight narrow strips make the poster curve around the ring
     const f = h('div', 'strip');
-    f.style.cssText = `width:${CW/SL + 1}px;height:${CH}px;margin-left:${-CW/SL/2 - .5}px;margin-top:${-CH/2}px;background-image:url(img/covers/${s.id}.webp);background-size:${CW}px ${CH}px;background-position:${-k*CW/SL}px 0;transform:rotateY(${(k + .5 - SL/2)*ARC/SL}deg) translateZ(${RAD}px)`;
+    f.style.cssText = `width:${CW/SL + 1}px;height:${CH}px;margin-left:${-CW/SL/2 - .5}px;margin-top:${-CH/2}px;background-image:url(img/covers/${s.id}.webp?v=7);background-size:${CW}px ${CH}px;background-position:${-k*CW/SL}px 0;transform:rotateY(${(k + .5 - SL/2)*ARC/SL}deg) translateZ(${RAD}px)`;
     c.append(f);
   }
   const l = h('div', 'lab', `${two(i + 1)}  ${s.title}`); l.style.transform = `translateZ(${RAD}px) translateY(${-CH/2 - 34}px)`;
@@ -43,7 +43,7 @@ const recs = Array.from({length:COPIES}, (_, i) => {
 const line = $('.line');
 for (let i = 0; i < SPAN; i++) { const t = h('span', '', MON[(M0 + i) % 12]); t.style.left = i/(SPAN - 1)*100 + '%'; line.append(t); }
 $('.index ol').append(...PROJECTS.map((p, i) => { const li = h('li'), b = h('button'); b.append(h('i', '', two(i + 1)), h('b', '', p.title), h('span', '', p.kind), h('span', '', `${MON[p.m - 1]} ${p.y}`)); b.onclick = () => { near('shelf', i, P); go('detail'); }; li.append(b); return li; }));
-$('.thumbs').append(...SECTIONS.map((s, i) => { const b = h('button'); b.style.backgroundImage = `url(img/covers/${s.id}.webp)`; b.setAttribute('aria-label', s.title); b.onclick = () => { near('ring', i, N); if (i === 0) go('shelf'); }; return b; }));
+$('.thumbs').append(...SECTIONS.map((s, i) => { const b = h('button'); b.style.backgroundImage = `url(img/covers/${s.id}.webp?v=7)`; b.setAttribute('aria-label', s.title); b.onclick = () => { near('ring', i, N); if (i === 0) go('shelf'); }; return b; }));
 
 /* ---------- words that follow the front item ---------- */
 let secNow = -1, proNow = -1;
