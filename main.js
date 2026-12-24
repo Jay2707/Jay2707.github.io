@@ -3,8 +3,8 @@ const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [..
 const LIVE = document.documentElement.classList.contains('live'), MON = ['','Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 
 /* fill in the lists */
-$('.track').innerHTML = PROJECTS.map(p => `<article class="card"><div class="art"><img src="img/${p.id}.webp" alt=""></div><div class="info"><p class="k"><span>${p.kind}</span><span>${MON[p.m]} ${p.y}</span></p><h3>${p.title}</h3><p>${p.text}</p><ul>${p.points.map(x => `<li>${x}</li>`).join('')}</ul><p class="k">${p.stack}</p><p class="lk">${p.links.map(([t, u]) => `<a href="${u}" target="_blank" rel="noopener">${t} <b>↗</b></a>`).join('')}</p></div></article>`).join('');
-$('.dots').innerHTML = PROJECTS.map((p, i) => `<img style="--i:${i}" src="img/${p.id}.webp" alt="${p.title}">`).join('');
+$('.track').innerHTML = PROJECTS.map(p => `<article class="card"><div class="art"><img src="img/${p.id}.webp?v=3" alt=""></div><div class="info"><p class="k"><span>${p.kind}</span><span>${MON[p.m]} ${p.y}</span></p><h3>${p.title}</h3><p>${p.text}</p><ul>${p.points.map(x => `<li>${x}</li>`).join('')}</ul><p class="k">${p.stack}</p><p class="lk">${p.links.map(([t, u]) => `<a href="${u}" target="_blank" rel="noopener">${t} <b>↗</b></a>`).join('')}</p></div></article>`).join('');
+$('.dots').innerHTML = PROJECTS.map((p, i) => `<img style="--i:${i}" src="img/${p.id}.webp?v=3" alt="${p.title}">`).join('');
 $('.rows').innerHTML = TOOLS.map(([k, v]) => { const w = v.split(', ').map(x => `<span>${x}</span>`).join(''); return `<div class="row"><div><small>${k}</small>${w}</div></div>`; }).join('');
 $('.cols').innerHTML = PATH.map(([k, r]) => `<div><h3 data-r>${k}</h3>${r.map(([d, t, s]) => `<div class="it" data-r><time>${d}</time><strong>${t}</strong><span>${s}</span></div>`).join('')}</div>`).join('');
 $('#lf').innerHTML = [0, 1].map(s => `<g transform="${s ? 'translate(200 0) scale(-1 1)' : ''}">${[...Array(7)].map((_, i) => { const a = 2.35 + i*.31, x = 100 + Math.cos(a)*62, y = 56 + Math.sin(a)*48; return `<ellipse cx="${x}" cy="${y}" rx="11" ry="4.500" transform="rotate(${a*57.300 + 118} ${x} ${y})"/>`; }).join('')}</g>`).join('');
@@ -46,7 +46,7 @@ const HOLDING = {
   1: (h, e) => { const f = mix(-.12, 1.1, clamp(e*.25 + h*.95))*(ws.length + 3); ws.forEach((w, i) => { const v = clamp((f - i)/3); w.style.color = `rgb(${mix(74, 244, v)} ${mix(74, 244, v)} ${mix(74, 244, v)})`; }); },
   2: h => { const x = trackW*clamp(h*1.06 - .03); let best = 0, bd = 1e9;
     track.style.transform = `translateX(${-x}px)`; bar.style.transform = `scaleX(${h})`;
-    cards.forEach((c, i) => { const d = (cardX[i] - x - W/2)/W, a = Math.abs(d); if (a < bd) { bd = a; best = i; } if (a > 1.3) return; c.style.transform = `rotateY(${clamp(d, -1, 1)*-16 + vel*5}deg) scale(${1 - Math.min(a, 1)*.07})`; arts[i].style.transform = `translateX(${-d*11}%)`; });
+    cards.forEach((c, i) => { const d = (cardX[i] - x - W/2)/W, a = Math.abs(d); if (a < bd) { bd = a; best = i; } if (a > 1.3) return; c.style.transform = `perspective(1800px) rotateY(${clamp(d, -1, 1)*-16 + vel*5}deg) scale(${1 - Math.min(a, 1)*.07})`; arts[i].style.transform = `translateX(${-d*11}%)`; });
     if (now.dataset.i != best) { now.dataset.i = best; now.textContent = PROJECTS[best].title; } },
   4: (h, e, o) => { const t = (e*.4 + h + o*.4)/1.8; rows.forEach((r, i) => { const far = rowW[i] - W*.8, x = i % 2 ? mix(-Math.max(far, -W*.05), W*.16, t) : mix(W*.2, -far, t); r.style.transform = `translateX(${rowW[i] < W*.9 ? mix(...(i % 2 ? [W*.02, W*.98 - rowW[i]] : [W*.98 - rowW[i], W*.02]), t) : x}px) skewX(${vel*-9}deg)`; }); }
 };
