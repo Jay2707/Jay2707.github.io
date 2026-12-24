@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Jay Prajapati</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Jay Prajapati builds AI web apps that keep working when the model doesn't. Three projects you can try to break.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231b3fe0'/%3E%3Cpath d='M20 7v11a5 5 0 0 1-10 0' fill='none' stroke='%23fff' stroke-width='5'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+<a class="skip" href="#work">Skip to the projects</a>
+
+<header>
+  <a href="#top" class="me">Jay Prajapati</a>
+  <nav aria-label="Main">
+    <a href="#work">Work</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero" id="top">
+  <h1 class="big" data-paint="3" data-speed="8"><span class="line one">Jay</span> <span class="line two">Prajapati</span></h1>
+  <figure class="print">
+    <canvas id="picture" width="1360" height="600" role="img" aria-label="A painting of a floodlit stadium, its stands coloured by how full each gate is"></canvas>
+    <figcaption><a id="caption" href="#stadiumpulse">StadiumPulse</a></figcaption>
+  </figure>
+  <div class="pitch">
+    <p>I build AI web apps that keep working when the model doesn’t.</p>
+    <a class="button" href="#work">Try to break them</a>
+  </div>
+  <div class="pots" role="group" aria-label="Choose what the brushes paint">
+    <button type="button" data-scene="stadium" style="--pot:var(--yellow)" aria-pressed="true"><i></i>StadiumPulse</button>
+    <button type="button" data-scene="air" style="--pot:var(--orange)" aria-pressed="false"><i></i>BRICS Climate</button>
+    <button type="button" data-scene="leaf" style="--pot:var(--green)" aria-pressed="false"><i></i>Precision Agriculture</button>
+  </div>
+</section>
+
+<div id="work">
+<section class="flood" id="stadiumpulse" data-flood="--yellow">
+  <div class="wrap">
+    <h2 class="big" data-paint="3">StadiumPulse</h2>
+    <div class="intro">
+      <p class="lede">One AI assistant for a World Cup stadium, playing six roles for fans, volunteers and the control room.</p>
+      <p>Built for the Google and Hack2Skill GenAI Exchange Hackathon. All six roles share a single API route, which picks the persona, caps the input and limits each visitor to 15 requests a minute.</p>
+      <p class="links"><a href="https://stadium-pulse-8.vercel.app/">Open the live app</a><a href="https://github.com/Jay2707/Stadium-Pulse">Read the code</a></p>
+    </div>
+
+    <div class="sheet">
+      <h3>Switch the AI off mid-match</h3>
+      <div class="controls">
+        <label class="switch"><input type="checkbox" id="gemini"><i></i>Gemini is up</label>
+        <label class="switch"><input type="checkbox" id="groq" checked><i></i>Groq is up</label>
+        <label class="pick">Who’s asking
+          <select id="mode">
+            <option value="crowd">Control room, about crowds</option>
+            <option value="navigate">Fan, finding a gate</option>
+            <option value="accessibility">Fan, needing step-free access</option>
+            <option value="transport">Fan, getting home</option>
+            <option value="sustainability">Fan, sorting waste</option>
+            <option value="ops">Volunteer, on shift</option>
+          </select>
+        </label>
+      </div>
+      <ol class="route" id="route">
+        <li><b>Question</b><span>Trimmed to 500 characters</span></li>
+        <li data-node="gemini"><b>Gemini</b><span></span></li>
+        <li data-node="groq"><b>Groq</b><span></span></li>
+        <li data-node="offline"><b>Built-in answer</b><span></span></li>
+      </ol>
+      <p class="says" id="answer" aria-live="polite"></p>
+      <p class="fine">This runs the app’s routing rules in your browser and calls no AI. Only the built-in answers are quoted.</p>
+    </div>
+
+    <aside>
+      <img src="img/stadiumpulse.jpg" width="900" height="506" loading="lazy" alt="StadiumPulse crowd page: six gates with their density, next to the AI advisor chat">
+      <dl>
+        <div><dt>Made with</dt><dd>Next.js 14, Tailwind, Gemini, Groq</dd></div>
+        <div><dt>Tested by</dt><dd>25 passing Jest tests</dd></div>
+        <div><dt>Not real yet</dt><dd>Gate and shuttle numbers are simulated</dd></div>
+      </dl>
+    </aside>
+  </div>
+</section>
+
+<section class="flood flip" id="brics" data-flood="--orange">
+  <div class="wrap">
+    <h2 class="big" data-paint="3">BRICS Climate</h2>
+    <div class="intro">
+      <p class="lede">An early-warning desk for smoke and bad air that crosses borders, watching five cities.</p>
+      <p>It joins live air-quality forecasts, Sentinel-5P satellite layers and reports from citizens. AI suggests how serious a report is. If the AI fails, the report still goes through, marked for a person to judge.</p>
+      <p class="links"><a href="https://github.com/Jay2707/brics-climate-intelligence">Read the code</a></p>
+    </div>
+
+    <div class="sheet">
+      <h3>Send an alert without permission</h3>
+      <p class="report">Smoke reported near <b>New Delhi</b></p>
+      <fieldset class="roles">
+        <legend>You are signed in as</legend>
+        <label><input type="radio" name="role" id="role-reporter" value="reporter" checked><span>Reporter</span></label>
+        <label><input type="radio" name="role" id="role-verifier" value="verifier"><span>Verifier</span></label>
+        <label><input type="radio" name="role" id="role-city" value="city_desk"><span>City desk</span></label>
+        <label><input type="radio" name="role" id="role-national" value="national_desk"><span>National desk</span></label>
+      </fieldset>
+      <ol class="chain" id="chain">
+        <li><button type="button" data-step="corroborate">Corroborate the evidence</button></li>
+        <li><button type="button" data-step="prepare">Prepare the briefing</button></li>
+        <li><button type="button" data-step="dispatch">Dispatch the alert</button></li>
+      </ol>
+      <p class="says" id="verdict" aria-live="polite"></p>
+      <button type="button" class="plain" id="again">Start with a new report</button>
+      <p class="fine">Same permission table and error messages as the server. A sample report, and nothing is sent.</p>
+    </div>
+
+    <aside>
+      <img src="img/brics.jpg" width="900" height="507" loading="lazy" alt="BRICS Climate home screen with the line: See the smoke corridor before it arrives">
+      <dl>
+        <div><dt>Made with</dt><dd>React 19, TypeScript, tRPC, zod, Drizzle, MySQL</dd></div>
+        <div><dt>Guarded by</dt><dd>Five roles, checked on the server</dd></div>
+        <div><dt>Not real yet</dt><dd>A hackathon prototype. No authority receives its alerts</dd></div>
+      </dl>
+    </aside>
+  </div>
+</section>
+
+<section class="flood" id="agriculture" data-flood="--green">
+  <div class="wrap">
+    <h2 class="big" data-paint="4">Precision Agriculture</h2>
+    <div class="intro">
+      <p class="lede">Photograph a sick leaf, and get back what the plant is and how to treat it.</p>
+      <p>A university project by a team of six. The Plant.id service identifies the photo, then a language model writes natural and organic treatments. A photo with no plant in it is turned away.</p>
+      <p class="links"><a href="https://github.com/Jay2707/Precision-Agriculture">Read the code</a></p>
+    </div>
+
+    <div class="sheet">
+      <h3>Garble the model’s reply</h3>
+      <div class="controls" id="samples">
+        <button type="button" data-sample="chatty">Chatty reply</button>
+        <button type="button" data-sample="renamed">Renamed keys</button>
+        <button type="button" data-sample="broken">Cut off halfway</button>
+      </div>
+      <div class="parse">
+        <div>
+          <label for="reply">What the model sent back. Edit it.</label>
+          <textarea id="reply" rows="11" spellcheck="false"></textarea>
+        </div>
+        <div id="methods" aria-live="polite"></div>
+      </div>
+      <p class="fine">Your edits run through the app’s own parsing code. The replies here are samples.</p>
+    </div>
+
+    <aside>
+      <img src="img/agriculture.jpg" width="900" height="506" loading="lazy" alt="Precision Agriculture welcome screen over a photo of a farmer in a field">
+      <dl>
+        <div><dt>Made with</dt><dd>React 18, TypeScript, Express, MySQL</dd></div>
+        <div><dt>Started from</dt><dd>An open-source reference app, credited in the repo</dd></div>
+        <div><dt>What we changed</dt><dd>Passwords hashed with bcrypt, keys moved out of the code, dead routes removed</dd></div>
+      </dl>
+    </aside>
+  </div>
+</section>
+</div>
+
+<section class="about" id="about">
+  <div class="wrap">
+    <h2 class="big" data-paint="3">I plan for the bad day.</h2>
+    <div class="intro">
+      <p class="lede">I’m a B.Tech student in AI and ML at VIT Bhopal.</p>
+      <p>Models time out, return nonsense and sound sure when they’re wrong. I like the part of the job that decides what happens next: a second provider, a person who has to approve, or an empty list where a bad guess would do harm.</p>
+    </div>
+    <table>
+      <caption>What I’ve used, and where</caption>
+      <thead><tr><td></td><th scope="col">Stadium<wbr>Pulse</th><th scope="col">BRICS Climate</th><th scope="col">Precision Agri<wbr>culture</th></tr></thead>
+      <tbody id="skills"></tbody>
+    </table>
+    <div class="made">
+      <h3>How this page paints itself</h3>
+      <p>A Python script thins every letter of the typeface to its centre line and saves the strokes. The brushes pull along those lines while the letter’s outline masks the paint. It’s plain JavaScript and canvas, with no libraries.</p>
+      <button type="button" class="button" id="repaint">Paint it all again</button>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="flood" id="contact" data-flood="--blue">
+  <div class="wrap">
+    <h2 class="big" data-paint="2">Say hello.</h2>
+    <p class="lede">The code for all three projects is public. Read it, run it, and tell me what broke.</p>
+    <a class="button" href="https://github.com/Jay2707">Find me on GitHub</a>
+    <a class="up" href="#top">Back to top</a>
+  </div>
+</footer>
+
+<script src="strokes.js"></script>
+<script src="logic.js"></script>
+<script src="scenes.js"></script>
+<script src="paint.js"></script>
+<script src="demos.js"></script>
+</body>
+</html>
