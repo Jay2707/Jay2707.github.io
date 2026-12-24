@@ -168,6 +168,7 @@ footer .button:hover{background:#fff}
   .about table{width:100%}
 }
 @media(max-width:620px){
+  header .wide-only{display:none}
   .route,.chain,.parse{grid-template-columns:minmax(0,1fr)}
   .route li{min-height:0}
   .chain button{min-height:64px}
