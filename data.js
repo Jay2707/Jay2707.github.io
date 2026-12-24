@@ -38,7 +38,7 @@ const SECTIONS = [
    note:'An internship, four competitions and a college club.'},
   {id:'education', title:'Education', rows:[['College','VIT Bhopal University'],['Degree','B.Tech, CSE (AI-ML)'],['Class of','2029'],['Coursework','Java and OOP, operating systems, digital logic, discrete mathematics']],
    note:'Most of what I study ends up as a project on the shelf.'},
-  {id:'certifications', title:'Certifications', rows:[['Sep 2026','Internship in Emerging Technologies, 4 weeks. Agentic AI, cyber security and quantum computing'],['Issued by','Edunet Foundation with AICTE and IBM SkillsBuild'],['VOIS','Internship, certificate of completion'],['VITyarthi','AI-ML'],['VITyarthi','Python Programming'],['More','See them on LinkedIn',LINKEDIN]],
+  {id:'certifications', title:'Certifications', rows:[['Sep 2026','Internship in Emerging Technologies, 4 weeks. Agentic AI, cyber security and quantum computing'],['Issued by','Edunet Foundation with AICTE and IBM SkillsBuild'],['VOIS','Internship, certificate of completion'],['NPTEL','Cloud Computing, IIT Kharagpur'],['VITyarthi','AI-ML'],['VITyarthi','Python Programming'],['More','See them on LinkedIn',LINKEDIN]],
    note:'Certificates from courses and training alongside my degree.'},
   {id:'skills', title:'Toolkit', rows:[['Languages','Python, Java, C, C++, JavaScript, TypeScript'],['AI and ML','Gemini, Groq, OpenAI, watsonx, LlamaIndex, TensorFlow'],['Web','HTML, CSS, React, Next.js, Tailwind CSS, Framer Motion'],['Backend','Node.js, Express, REST APIs, SQL, MySQL'],['Tools','Git, GitHub, Vite, Vercel, Streamlit, IBM Cloud']],
    note:'The languages and tools I work with.'},
