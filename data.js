@@ -51,6 +51,7 @@ const PATH = [
   ['Certifications',[
     ['Sep 2026','Internship in Emerging Technologies','4 weeks, Edunet Foundation with AICTE and IBM SkillsBuild'],
     ['Intern','VOIS internship','Certificate of completion'],
+    ['Course','Cloud Computing','NPTEL, IIT Kharagpur'],
     ['Course','AI-ML','VITyarthi'],
     ['Course','Python Programming','VITyarthi']]]
 ];
