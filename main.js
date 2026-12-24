@@ -83,7 +83,7 @@ a -= r.left; b -= r.top; const R = lens.offsetWidth/2; lens.style.transform = `t
 const scan = $('.scan'), lens = $('.lens'), lensImg = $('.lens img'), deep = $$('[data-depth]'), SHOWS = ['home', 'home', 'works', 'proof', 'toolkit', 'path', ''];
 function mark(a) { a = a || links.find(l => l.hash === '#' + SHOWS[Math.max(top, 0)]); links.forEach(l => { l.classList.toggle('on', l === a); if (l.hash === '#' + SHOWS[top]) l.setAttribute('aria-current', 'page'); else l.removeAttribute('aria-current'); }); pill.style.opacity = a ? 1 : 0; if (a) { pill.style.left = a.offsetLeft + 'px'; pill.style.width = a.offsetWidth + 'px'; } }
 links.forEach(l => { l.onpointerenter = () => mark(l); l.onfocus = () => mark(l); l.onblur = () => mark(); }); $('nav').onpointerleave = () => mark();
-if (fine) addEventListener('pointermove', e => { moved = true; mx = e.clientX/W*2 - 1; my = e.clientY/H*2 - 1; });
+if (fine) addEventListener('pointermove', e => { moved = true; mx = e.clientX/innerWidth*2 - 1; my = e.clientY/innerHeight*2 - 1; });
 
 /* links jump behind a shutter */
 const shut = $$('.shut i'); let jumping = false;
