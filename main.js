@@ -13,11 +13,11 @@ mb.removeAttribute('id'); mb.classList.remove('pre'); mb.querySelector('.hit').r
 $('mbadge').append(mb);
 
 /* ---------- camera: laptop full size in "case", K of that on the desk in "hero" ---------- */
-const K = .36, LAP = {x:133.6, y:56.25};
-const lapAt = dx => ({x:86 + dx, y:380});
+const K = .31, LAP = {x:133.6, y:56.25};
+const lapAt = dx => ({x:104 + dx, y:416});
 function heroPose() {
   const W = innerWidth, H = innerHeight;
-  if (!isMobile()) { const s = Math.max(W/1440, H/810); return {s, x:(W - 1440*s)/2, y:0}; }
+  if (!isMobile()) { const s = Math.max(W/2000, Math.min(W/1440, H/810), H/900); return {s, x:(W - 1440*s)/2, y:Math.max(0, H - 810*s)}; }   // whole scene in view, standing on the bottom edge
   const s = Math.min(W/800, H*.5/810); return {s, x:W/2 - 500*s, y:H - 806*s};
 }
 function casePose() {
@@ -30,21 +30,20 @@ function casePose() {
   const s = H/600; return {s, x:W/2 - 720*s, y:H/2 - 405*s};
 }
 function place() {
-  const h = heroPose(), dx = isMobile() ? 0 : Math.max(0, -h.x/h.s), at = lapAt(dx);
+  const h = heroPose(), dx = isMobile() ? 0 : -h.x/h.s, at = lapAt(dx);
   frame.style.setProperty('--dx', dx + 'px');
   $('lap').style.transform = `translate(${at.x}px,${at.y}px) scale(${K})`;
   let p = h;
   if (mode === 'case') { const c = casePose(), s = c.s/K; p = {s, x:c.x + c.s*LAP.x - s*at.x, y:c.y + c.s*LAP.y - s*at.y}; }
   frame.style.transform = `translate(${p.x}px,${p.y}px) scale(${p.s})`;
-  if (isMobile()) { document.documentElement.style.setProperty('--mbs', $('mbadge').clientWidth/582 || .18); $('hint').style.left = ''; $('hint').classList.remove('tight'); return; }
+  if (isMobile()) { document.documentElement.style.setProperty('--mbs', $('mbadge').clientWidth/582 || .18); $('hint').style.left = $('jay').style.left = ''; return; }
   // keep the wordmark, badge and handwriting inside the visible part of the frame
-  const vl = Math.max(0, -h.x/h.s), vr = Math.min(1440, (innerWidth - h.x)/h.s), pad = 18/h.s;
-  $('wm').style.left = vl + pad*.6 + 'px'; $('wm').style.width = vr - vl - pad*1.2 + 'px';
-  const bl = Math.min(986, vr - pad - 417), gap = bl + 160 - 892;   // room between Jay and the card
+  const vl = -h.x/h.s, vr = (innerWidth - h.x)/h.s, pad = 18/h.s, wl = vl + pad*.6, ww = vr - vl - pad*1.2;
+  $('wm').style.left = wl + 'px'; $('wm').style.width = ww + 'px'; $('wm').style.top = 24 - h.y/h.s*.5 + 'px';
+  $('jay').style.left = wl + ww*.54 - 692*0.5007*0.558 + 'px';   // his head sits in the gap between the two words
+  const bl = vr - pad - 408;
   $('badge').style.left = bl + 'px';
-  $('hint').classList.toggle('tight', gap < 130);
-  $('hint').style.left = gap < 130 ? '' : h.x + h.s*(892 + gap/2) + 'px';
-  $('badge').style.top = Math.min(-165, Math.min(810, innerHeight/h.s) - 40/h.s - 935) + 'px';
+  $('hint').style.left = h.x + h.s*(bl + 288) + 'px';
   $('script').style.left = vl + pad + (vl > 90 ? 24 : 80) + 'px';
 }
 function measure() {
@@ -67,7 +66,7 @@ function entrance() {
   pre.forEach(e => e.classList.remove('pre'));
   if (RM) return;
   const an = (id, kf, o) => $(id).animate(kf, {fill:'backwards', easing:ease, ...o});
-  ['navStudio','navWork','navContacts','navDiscuss'].forEach((id, i) => an(id, [{opacity:0, transform:'translateY(-40px) rotate(-4deg)'}, {opacity:1, transform:'none'}], {duration:700, delay:120 + i*80, easing:'cubic-bezier(.3,1.5,.5,1)'}));
+  ['navStudio','navWork','navGithub','navLinkedin','navContacts','navDiscuss'].forEach((id, i) => an(id, [{opacity:0, transform:'translateY(-40px) rotate(-4deg)'}, {opacity:1, transform:'none'}], {duration:700, delay:120 + i*80, easing:'cubic-bezier(.3,1.5,.5,1)'}));
   ['wm','mwm'].forEach(id => an(id, [{opacity:0, transform:'translateY(60px)', clipPath:'inset(100% 0 0 0)'}, {opacity:1, transform:'none', clipPath:'inset(0)'}], {duration:1100, delay:260}));
   ['script','mscript'].forEach(id => an(id, [{opacity:0, clipPath:'inset(-20% 100% -20% 0)'}, {opacity:1, clipPath:'inset(-20% -5% -20% 0)'}], {duration:900, delay:1050, easing:'cubic-bezier(.5,0,.3,1)'}));
   ['badge','mbadge'].forEach(id => an(id, [{opacity:0, transform:'translateY(-120%) rotate(8deg)'}, {opacity:1, transform:'rotate(-3deg)', offset:.6}, {transform:'rotate(1.6deg)', offset:.8}, {opacity:1, transform:'none'}], {duration:1500, delay:700}).finished.then(() => sway($(id)), () => {}));

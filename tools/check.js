@@ -29,6 +29,10 @@ await Promise.all([
  for(let i=0;i<2;i++){await p.keyboard.press('Escape');await w(i?2300:900)}await is(p,'hero','Escape twice returns to the desk');
  await p.click('#lap');await w(2600);await is(p,'menu:projects','clicking the laptop dives in');await p.mouse.move(640,400);await p.mouse.wheel(0,-120);await w(2300);await is(p,'hero','scrolling up leaves');
  A(!p.errs.length,'no errors '+p.errs)})(),
+(async()=>{const p=await open({viewport:{width:1536,height:730}});
+ const L=await p.$$eval('nav a',e=>e.map(a=>a.href));A(L.some(u=>/github.com\/Jay2707/.test(u))&&L.some(u=>/linkedin.com\/in/.test(u)),'GitHub and LinkedIn tabs');
+ for(const [w,h] of [[1536,730],[1440,900],[1024,768],[2560,1080]]){await p.setViewportSize({width:w,height:h});await p.waitForTimeout(200);
+  A(await p.evaluate(()=>{const c=document.querySelector('#badge .card').getBoundingClientRect(),t=document.getElementById('hint').getBoundingClientRect(),j=document.getElementById('jay').getBoundingClientRect();return c.right<=innerWidth&&c.bottom<t.top&&t.bottom<=innerHeight&&t.right<=innerWidth&&j.right<c.left+20&&j.bottom>=innerHeight}),`first screen fits ${w}x${h}`)}})(),
 (async()=>{const p=await open({viewport:{width:1280,height:720},reducedMotion:'reduce'});await p.keyboard.press('ArrowDown');await p.waitForTimeout(300);await is(p,'menu:projects','reduced motion: instant');await p.keyboard.press('ArrowRight');await p.keyboard.press('Enter');await p.waitForTimeout(200);await is(p,'page:about','reduced motion: page');A(!p.errs.length,'no errors '+p.errs)})(),
 ...[[360,640],[390,844]].map(async([W,H])=>{const p=await open({viewport:{width:W,height:H},hasTouch:true,isMobile:true}),w=t=>p.waitForTimeout(t);const c=await p.context().newCDPSession(p);
  const swipe=async(x0,y0,x1,y1)=>{await c.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:x0,y:y0}]});for(let i=1;i<6;i++)await c.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:x0+(x1-x0)*i/5,y:y0+(y1-y0)*i/5}]});await c.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]})};
