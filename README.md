@@ -2,12 +2,13 @@
 
 My portfolio: https://jay2707.github.io
 
-Scroll into the laptop to see three projects and my contact links. Plain HTML, CSS and JavaScript. No libraries and no build step.
+Scroll into the laptop to find a turning ring of six posters and a shelf of seven projects. Plain HTML, CSS and JavaScript. No libraries and no build step.
 
 - **Run it:** `python3 -m http.server`, then open http://localhost:8000
+- **Change the words:** everything about me and my projects is in `data.js`
 - **Check it:** `node tools/check.js` (needs Playwright)
 
-The layout is based on the Noctara template from MotionSites. The fonts, Inter Tight, Caveat Brush and Anton, are open source.
+The layout is based on the Noctara template from MotionSites. The fonts, Inter Tight, Archivo, Caveat Brush and Anton, are open source.
 
 ## The first version
 

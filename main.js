@@ -1,26 +1,11 @@
 document.documentElement.classList.add('js');
 (() => {
-const GH = 'https://github.com/Jay2707/';
-const CASES = [
-  {title:'STADIUMPULSE', r:['GENAI EXCHANGE HACKATHON','NEXT.JS, TAILWIND','2026'], k:'// stadiumpulse',
-   d:'One AI assistant for a World Cup stadium. If Gemini and Groq both fail, a built-in answer still goes out. Gate and shuttle numbers are simulated.',
-   l:[['live','https://stadium-pulse-8.vercel.app/'],['code',GH+'Stadium-Pulse']]},
-  {title:'BRICS CLIMATE', r:['HACKATHON PROTOTYPE','REACT, TRPC, MYSQL','2026'], k:'// brics climate',
-   d:'An early-warning desk for smoke that crosses borders. The server checks each person’s role before anything is sent.',
-   l:[['code',GH+'brics-climate-intelligence']]},
-  {title:'PRECISION AGRICULTURE', r:['UNIVERSITY TEAM PROJECT','REACT, EXPRESS, MYSQL','PLANT.ID'], k:'// precision agriculture',
-   d:'Upload a leaf photo, get the disease and how to treat it. Built by a team of six on a credited open-source app.',
-   l:[['code',GH+'Precision-Agriculture']]},
-  {title:'CONTACT', r:['EMAIL','LINKEDIN','GITHUB'], k:'// contact',
-   d:'I build AI web apps that keep working when the model doesn’t. Write to me about a project.',
-   l:[['email','mailto:jay27071011@gmail.com'],['linkedin','https://www.linkedin.com/in/jay-prajapati-69884b377/']]}
-];
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches, D = RM ? 0 : 1;
 const $ = id => document.getElementById(id);
-const frame = $('frame'), body = document.body, slides = [...document.querySelectorAll('.slide')];
+const frame = $('frame'), body = document.body, room = $('room');
 const wait = ms => new Promise(r => setTimeout(r, ms * D));
 const isMobile = () => innerWidth <= 820;
-let mode = 'hero', idx = 0, busy = false;
+let mode = 'hero', busy = false;
 
 // on phones the badge is a small copy, because the frame there is zoomed in on Jay
 const mb = $('badge').cloneNode(true);
@@ -38,12 +23,11 @@ function heroPose() {
 function casePose() {
   const W = innerWidth, H = innerHeight;
   if (!isMobile()) {
-    const u = Math.min(W/1440, H/900), top = 66*u, s = Math.min(Math.max(W/1440, H/810), (H - top - 28*u)/(762 - 79), W/1500);
+    const u = Math.min(W/1440, H/900), top = 66*u, s = Math.min(Math.max(W/1440, H/810), (H - top - 24*u)/(762 - 79), W/1190);
     return {s, x:(W - 1440*s)/2, y:top - 79*s + Math.max(0, (H - top - 28*u - 683*s)/2)};
   }
-  const navH = H*.022 + 66, uiBottom = 62 + $('ticket').offsetHeight + 18 + $('desc').offsetHeight + 14;
-  const s = Math.min((W - 16)/1118, Math.max(.2, (H - navH - uiBottom)/(762 - 79)));
-  return {s, x:W/2 - 720*s, y:Math.max(H - navH - 762*s - (H - navH - uiBottom - 683*s)/2, uiBottom - 79*s)};
+  // phones: zoom until the laptop screen covers the phone, then the room takes over the whole page
+  const s = H/600; return {s, x:W/2 - 720*s, y:H/2 - 405*s};
 }
 function place() {
   const h = heroPose(), dx = isMobile() ? 0 : Math.max(0, -h.x/h.s), at = lapAt(dx);
@@ -56,21 +40,24 @@ function place() {
   // keep the wordmark, badge and handwriting inside the visible part of the frame
   const vl = Math.max(0, -h.x/h.s), vr = Math.min(1440, (innerWidth - h.x)/h.s), pad = 18/h.s;
   $('wm').style.left = vl + pad*.6 + 'px'; $('wm').style.width = vr - vl - pad*1.2 + 'px';
-  const bl = Math.min(986, vr - pad - 417), gap = bl + 160 - 942;   // room between Jay and the card
+  const bl = Math.min(986, vr - pad - 417), gap = bl + 160 - 892;   // room between Jay and the card
   $('badge').style.left = bl + 'px';
   $('hint').classList.toggle('tight', gap < 130);
-  $('hint').style.left = gap < 130 ? '' : h.x + h.s*(942 + gap/2) + 'px';
+  $('hint').style.left = gap < 130 ? '' : h.x + h.s*(892 + gap/2) + 'px';
   $('badge').style.top = Math.min(-165, Math.min(810, innerHeight/h.s) - 40/h.s - 935) + 'px';
-  $('script').style.left = vl + pad + 80 + 'px';
+  $('script').style.left = vl + pad + (vl > 90 ? 24 : 80) + 'px';
 }
 function measure() {
   const r = document.documentElement.style;
   isMobile() ? r.removeProperty('--n') : r.setProperty('--n', Math.min(innerWidth/1440, innerHeight/900) + 'px');
-  const t = $('tTitle'); t.style.fontSize = '';
-  if (t.scrollWidth > t.clientWidth) t.style.fontSize = parseFloat(getComputedStyle(t).fontSize) * t.clientWidth / t.scrollWidth * .98 + 'px';
-  r.setProperty('--th', $('ticket').offsetHeight + 'px');
 }
-function layout() { measure(); place(); }
+// on a phone the room moves out of the laptop and fills the page
+function house() {
+  const full = isMobile() && body.classList.contains('is-case'), home = full ? $('phone') : $('screen');
+  if (room.parentNode !== home) home.append(room);
+  Room.size(full ? innerWidth : 894, full ? innerHeight : 605, full && innerHeight > innerWidth*.9);
+}
+function layout() { measure(); place(); house(); }
 addEventListener('resize', () => { frame.classList.remove('glide'); layout(); });
 
 /* ---------- entrance, once ---------- */
@@ -95,59 +82,24 @@ $('badgeHit').addEventListener('pointerenter', () => {
   if (!RM) $('badge').animate([{transform:'rotate(0)'}, {transform:'rotate(-6deg)'}, {transform:'rotate(4deg)'}, {transform:'rotate(-2deg)'}, {transform:'rotate(0)'}], {duration:1400, easing:'ease-out', composite:'add'});
 });
 
-/* ---------- cases ---------- */
-function fill(i) {
-  const c = CASES[i];
-  $('tTitle').textContent = c.title;
-  document.querySelectorAll('.rows div').forEach((e, k) => e.textContent = c.r[k]);
-  $('dKey').textContent = c.k; $('dText').textContent = c.d;
-  $('dNum').textContent = `0${i + 1} / 0${CASES.length}`;
-  $('dLinks').replaceChildren(...c.l.map(([t, u]) => { const a = document.createElement('a'); a.textContent = t; a.href = u; if (u[0] === 'h') { a.target = '_blank'; a.rel = 'noopener'; } return a; }));
-  slides.forEach((s, k) => s.classList.toggle('on', k === i));
-  $('lap').style.cursor = i === CASES.length - 1 ? 'default' : '';
-}
-const parts = () => [$('ticket'), ...$('desc').children];
-const clear = () => parts().forEach(e => e.getAnimations().forEach(a => a.cancel()));
-function caseIn(delay) {
-  clear();
-  if (RM) return;
-  $('ticket').animate([{opacity:0, transform:'translateY(-60px) rotate(-6deg)'}, {opacity:1, transform:'translateY(6px) rotate(1.2deg)', offset:.7}, {opacity:1, transform:'none'}], {duration:800, delay, easing:ease, fill:'backwards'});
-  [...$('desc').children].forEach((e, k) => e.animate([{opacity:0, transform:'translateY(14px)'}, {opacity:1, transform:'none'}], {duration:600, delay:delay + 80 + k*70, easing:ease, fill:'backwards'}));
-}
-async function caseOut() {
-  if (RM) return;
-  parts().forEach((e, k) => e.animate([{opacity:1, transform:'none'}, {opacity:0, transform:k ? 'translateY(-10px)' : 'translateY(-40px) rotate(4deg)'}], {duration:300, easing:'ease-in', fill:'forwards'}));
-  await wait(310);
-}
-async function swapTo(i) {
-  if (busy || mode !== 'case' || i === idx) return;
-  busy = true;
-  await caseOut();
-  idx = i; fill(i); layout(); caseIn(0);
-  await wait(420); busy = false;
-}
-const step = dir => { const i = idx + dir; return i < 0 ? toHero() : swapTo(i % CASES.length); };
-
 /* ---------- dive in and back out ---------- */
 const HERO = ['wm','mwm','script','mscript','badge','mbadge'];
-async function toCase(i = 0) {
+async function toCase(id) {
   if (busy || mode !== 'hero') return;
-  busy = true; idx = i; body.classList.add('diving');
+  busy = true; body.classList.add('diving');
   HERO.forEach(id => { const e = $(id), up = id.includes('badge') ? 'translateY(-110%) rotate(-6deg)' : 'translateY(-40px)';
     e._sway?.cancel(); e.animate([{opacity:1}, {opacity:0, transform:up}], {duration:380*D, easing:'cubic-bezier(.5,0,.75,0)', fill:'forwards'}); });
   await wait(260);
-  fill(i); measure();
-  mode = 'case'; frame.classList.add('glide'); place();
-  await wait(1450);
-  body.classList.add('is-case'); body.classList.remove('diving'); caseIn(0);
-  await wait(500); frame.classList.remove('glide'); busy = false;
+  mode = 'case'; frame.classList.add('glide'); place(); Room.enter(id);
+  await wait(1500);
+  body.classList.add('is-case'); body.classList.remove('diving'); house();
+  await wait(150); frame.classList.remove('glide'); busy = false;
 }
 async function toHero() {
   if (busy || mode !== 'case') return;
   busy = true;
-  await caseOut();
-  body.classList.remove('is-case'); clear();
-  mode = 'hero'; idx = 0; fill(0); frame.classList.add('glide'); place();
+  body.classList.remove('is-case'); house(); Room.sleep();
+  mode = 'hero'; frame.classList.add('glide'); place();
   await wait(1000);
   HERO.forEach(id => { const e = $(id); e.getAnimations().forEach(a => a.cancel());
     if (RM) return;
@@ -156,35 +108,28 @@ async function toHero() {
 }
 
 /* ---------- input ---------- */
-let lock = 0, tx = null, ty = 0;
+let ty = null;
 addEventListener('wheel', e => {
   if (e.ctrlKey) return;               // leave browser zoom alone
-  e.preventDefault();
-  const now = Date.now(); if (now < lock || Math.abs(e.deltaY) < 18) return; lock = now + 900;
-  if (mode === 'case') step(e.deltaY > 0 ? 1 : -1); else if (e.deltaY > 0) toCase();
+  if (e.target.closest('.detail,.index,.pagebox') && isMobile()) return;
+  e.preventDefault(); if (busy) return;
+  if (mode === 'case') Room.wheel(e, toHero); else if (e.deltaY > 18) toCase();
 }, {passive:false});
-addEventListener('touchstart', e => { tx = e.touches.length === 1 ? e.touches[0].clientX : null; ty = e.touches[0].clientY; }, {passive:true});
-addEventListener('touchend', e => {
-  if (tx === null) return;
-  const dx = tx - e.changedTouches[0].clientX, dy = ty - e.changedTouches[0].clientY; tx = null;
-  if (Math.max(Math.abs(dx), Math.abs(dy)) < 40) return;
-  if (mode === 'case') step((Math.abs(dx) > Math.abs(dy) ? dx : dy) > 0 ? 1 : -1); else if (dy > 0) toCase();
-}, {passive:true});
+addEventListener('touchstart', e => { ty = e.touches.length === 1 ? e.touches[0].clientY : null; }, {passive:true});
+addEventListener('touchend', e => { if (ty !== null && mode === 'hero' && ty - e.changedTouches[0].clientY > 40) toCase(); ty = null; }, {passive:true});
 addEventListener('keydown', e => {
+  if (e.ctrlKey || e.metaKey || e.altKey || busy) return;
+  if (mode === 'case') { if (e.key === 'Escape') Room.up() || toHero(); else if (Room.key(e)) e.preventDefault(); return; }
   if (e.key === ' ' && e.target.closest('a,button')) return;   // space presses the focused control
-  const dir = {ArrowDown:1, PageDown:1, ' ':1, ArrowRight:1, ArrowUp:-1, PageUp:-1, ArrowLeft:-1}[e.key];
-  if (e.key === 'Escape') toHero();
-  if (!dir) return;
-  e.preventDefault();
-  if (mode === 'case') step(dir); else if (dir > 0) toCase();
+  if (['ArrowDown', 'PageDown', 'ArrowRight', ' '].includes(e.key)) { e.preventDefault(); toCase(); }
 });
-$('navWork').onclick = () => mode === 'hero' ? toCase() : swapTo(0);
-$('navContacts').onclick = () => mode === 'hero' ? toCase(3) : swapTo(3);
+const visit = id => { if (mode === 'hero') toCase(id); else if (!busy) { const i = SECTIONS.findIndex(s => s.id === id); Room.go('menu'); Room.near('ring', i, SECTIONS.length); if (i) Room.go('page'); } };
+$('navWork').onclick = () => visit('projects');
+$('navContacts').onclick = () => visit('contact');
 $('navStudio').onclick = $('logo').onclick = toHero;
-$('next').onclick = () => step(1);
-$('prev').onclick = () => step(-1);
-$('lap').onclick = e => { if (e.target.closest('a')) return; if (mode === 'hero') toCase(); else if (idx < CASES.length - 1) step(1); };
+$('lap').onclick = () => { if (mode === 'hero') toCase(); };
+Room.leave = toHero;
 
-fill(0); layout();
+layout();
 Promise.race([Promise.all([document.fonts.ready, $('jay').decode().catch(() => {})]), new Promise(r => setTimeout(r, 2500))]).then(() => { layout(); entrance(); });
 })();
