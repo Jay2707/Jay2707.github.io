@@ -7,7 +7,7 @@ const PROOF = [
   ['Build with AI: Code for Communities','A warning desk for smoke that crosses borders.','Local reports are checked, and a person approves every alert.','Clean air track, Aug 2026'],
   ['Smart VIT Hackathon','CROPIC, with Team Infinity.','Crop evidence that insurance claims can rely on.','2026'],
   ['ICPC Huawei Challenge','One hard problem, on my own.','Entered on Codeforces.','Solo, Dec 2026']];
-const FACTS = [['Studying',['B.Tech CSE (AI-ML), VIT Bhopal University']],['Internships',['InAmigos Foundation, data analytics and web development','VOIS internship, completed','Emerging Technologies, 4 weeks, Edunet Foundation with AICTE and IBM SkillsBuild']],['Certificates',['AI-ML, VITyarthi','Python Programming, VITyarthi']],['Club',['UI/UX Club, PR and outreach']]];
+const FACTS = [['Studying',['B.Tech CSE (AI-ML), VIT Bhopal University']],['Internships',['InAmigos Foundation, data analytics and web development','VOIS internship, completed','Emerging Technologies, 4 weeks, Edunet Foundation with AICTE and IBM SkillsBuild']],['Certificates',['Cloud Computing, NPTEL (IIT Kharagpur)','AI-ML, VITyarthi','Python Programming, VITyarthi']],['Club',['UI/UX Club, PR and outreach']]];
 const TILES = ['Work','Work','Proof','Proof','Services','Toolkit','FAQ','Your build'];
 
 $('.track').innerHTML = PROJECTS.map((p, i) => `<article class="item"><button data-i="${i}" aria-haspopup="dialog"><p class="k"><span><b>(${two(i + 1)})</b> ${p.kind} — ${MON[p.m]} ${p.y}</span><span>${p.stack.replaceAll(', ', ' · ')}</span></p><h3>${p.title}</h3><div class="pic"><div class="f"><img src="img/${p.id}.webp" alt=""></div><span class="go">Open →</span><img class="ref" src="img/${p.id}.webp" alt="" aria-hidden="true"></div></button></article>`).join('');
