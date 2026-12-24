@@ -43,14 +43,14 @@ h1{grid-area:1/1/2/-1;font-size:min(15.9vw,216px);line-height:.98;padding-top:.5
 .print{grid-area:1/6/2/-1;align-self:start;position:relative;margin-top:8px;transform:rotate(1.2deg);width:100%;justify-self:end}
 h1{z-index:1;pointer-events:none}
 .print canvas{width:100%;height:auto;display:block;background:#efe6d5}
-.print figcaption{position:absolute;right:10px;top:10px}
+.print figcaption{position:absolute;left:10px;top:10px}
 .print a{background:var(--black);color:#fff;font-weight:600;font-size:14px;padding:5px 11px;text-decoration:none;display:block}
 .print a:hover{text-decoration:underline}
 .pitch{grid-column:1/8;margin-top:clamp(26px,3vw,46px);display:grid;gap:20px;justify-items:start}
 .pitch p{font-size:clamp(23px,2.5vw,34px);line-height:1.2;font-weight:600;max-width:20em;text-wrap:balance}
 .button{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border:0;border-radius:99px;background:var(--ink);color:var(--ground);font-weight:700;text-decoration:none;cursor:pointer}
 .button:hover{background:var(--name)}
-.pots{grid-column:8/-1;margin-top:clamp(26px,4.2vw,62px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-self:start}
+.pots{grid-column:8/-1;margin-top:clamp(26px,4.2vw,62px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-self:start}
 .pots button{background:none;border:0;padding:0;cursor:pointer;text-align:left;font-weight:600;font-size:15px;line-height:1.25;display:grid;gap:10px;align-content:start}
 .pots i{height:92px;border-radius:6px 6px 10px 10px;position:relative;background:linear-gradient(90deg,#aeb2ba,#f1f2f4 28%,#cfd2d8 55%,#8f949d);overflow:hidden;transition:transform .25s}
 .pots i::before{content:"";position:absolute;inset:0 0 auto;height:42px;background:var(--pot);clip-path:path('M0 0H400V16H168c-6 0-6 5-6 9a7 7 0 0 1-14 0c0-5 0-9-7-9h-22c-7 0-7 6-7 13a8 8 0 0 1-16 0c0-8 0-13-8-13H64c-6 0-6 9-6 17a8 8 0 0 1-16 0c0-9 0-17-7-17h-9c-5 0-5 3-5 6a5 5 0 0 1-10 0c0-4 0-6-5-6H0z')}
@@ -172,7 +172,8 @@ footer .button:hover{background:#fff}
   .route,.chain,.parse{grid-template-columns:minmax(0,1fr)}
   .route li{min-height:0}
   .chain button{min-height:64px}
-  .pots button{font-size:14px}
+  .pots{gap:8px}
+  .pots button{font-size:12.5px}
   th,td{font-size:15px}
   thead th{font-size:14px}
 }

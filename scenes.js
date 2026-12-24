@@ -12,6 +12,25 @@ const SCENES = (() => {
   const dab = (c, w, x, y) => [c, w * 0.62, arc(x, y, w * 0.2, w * 0.2, 0, 6.4, 8), true];
 
   return {
+    me: {
+      name: "Jay Prajapati", href: "#about",
+      alt: "A painted portrait of Jay Prajapati, smiling, in clear-framed glasses and a navy top",
+      // both are 1360 x 600, so a stroke can use them as its paint
+      images: { sketch: "img/jay-sketch.webp", photo: "img/jay.webp" },
+      strokes({ sketch, photo }) {
+        const rows = (c, wet, n) => Array.from({ length: n }, (_, i) => {
+          const h = 600 / n, y = h * (i + 0.5), half = 235 + 200 * Math.max(0, (y - 380) / 220);
+          const row = [[790 - half, y + 8], [790, y - 6], [790 + half, y + 8]];
+          return [c, h * 1.6, i % 2 ? row.reverse() : row, true, wet];
+        });
+        return [
+          ground(C.yellow, 14),
+          [[C.green, 250, arc(790, 290, 175, 165, -2, 4.6, 30)]],
+          rows(sketch, C.black, 12),
+          rows(photo, C.orange, 9),
+        ];
+      },
+    },
     stadium: {
       name: "StadiumPulse", href: "#stadiumpulse",
       alt: "A painting of a floodlit stadium, its stands coloured by how full each gate is",

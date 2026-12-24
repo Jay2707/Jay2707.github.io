@@ -253,10 +253,24 @@
     const id = run, mine = ++scene, s = SCENES[name];
     picture.setAttribute("aria-label", s.alt);
     const live = () => id === run && mine === scene;
-    const strokes = s.strokes();
+    const images = {}, paints = {};
+    try {
+      await Promise.all(Object.entries(s.images ?? {}).map(async ([key, src]) => {
+        const img = (images[key] = new Image());
+        img.src = src;
+        await img.decode();
+        paints[key] = art.createPattern(img, "no-repeat");
+      }));
+    } catch {
+      return live() && choose("stadium");
+    }
+    if (!live()) return;
+    const strokes = s.strokes(paints);
+    // bristles leave dry gaps, which would scratch a face, so the photo fills in behind the last stroke
+    const fill = () => images.photo && art.drawImage(images.photo, 0, 0);
     if (still.matches) {
       for (const layer of strokes) for (const [c, w, pts] of layer) { const l = stroke(art, pts, w, c, 0.6); l.to(l.total); }
-      return;
+      return fill();
     }
     const spot = () => {
       const r = picture.getBoundingClientRect(), k = r.width / picture.width;
@@ -264,11 +278,12 @@
     };
     const at = spot(), brushes = Array.from({ length: innerWidth < 700 ? 2 : 3 }, (_, i) => new Brush(false, ...at(300 + i * 380, 700)));
     for (const layer of strokes) {
+      if (layer[0][0] === paints.photo) await wait(700); // time to see the sketch
       const queue = [...layer];
       await Promise.all(brushes.map(async (brush) => {
         while (queue.length && live()) {
-          const [c, w, pts, quick] = queue.shift();
-          brush.dip(c);
+          const [c, w, pts, quick, wet = c] = queue.shift();
+          brush.dip(wet);
           brush.size = Math.max(0.6, Math.min(1.5, w / 60));
           const line = stroke(art, pts, w, c, 0.7);
           await brush.fly(...at(...pts[0]), id, quick ? 45 : 110);
@@ -277,6 +292,13 @@
       }));
     }
     brushes.forEach((b) => b.leave());
+    for (let i = 0; i < 24 && images.photo && live(); i++) {
+      await frame();
+      art.globalAlpha = 0.16;
+      fill();
+      art.globalAlpha = 1;
+    }
+    if (live()) fill();
   }
   const pots = [...document.querySelectorAll(".pots button")], caption = document.getElementById("caption");
   const choose = (name) => {
@@ -300,11 +322,11 @@
     if (still.matches) {
       floods.forEach(flood);
       heads.forEach(letter);
-      return choose("stadium");
+      return choose("me");
     }
     floods.forEach((f) => watch.observe(f));
     heads.filter((h) => !h.closest("[data-flood]")).forEach((h) => watch.observe(h));
-    choose("stadium");
+    choose("me");
   }
   // a resize moves the letters, so finish whatever is half painted
   let width = innerWidth;
