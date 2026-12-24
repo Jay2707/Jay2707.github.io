@@ -39,6 +39,7 @@ const TOOLS = [
 ];
 const PATH = [
   ['Experience',[
+    ['Intern','InAmigos Foundation','Data analytics and web development'],
     ['Dec 2026','ICPC Huawei Challenge','Solo, on Codeforces'],
     ['Aug 2026','Build with AI: Code for Communities','Clean air track'],
     ['Jul 2026','GenAI Exchange Hackathon','Google and Hack2Skill, solo'],
@@ -49,6 +50,7 @@ const PATH = [
     ['Study','Coursework','Java and OOP, operating systems, digital logic, discrete mathematics']]],
   ['Certifications',[
     ['Sep 2026','Internship in Emerging Technologies','4 weeks, Edunet Foundation with AICTE and IBM SkillsBuild'],
+    ['Intern','VOIS internship','Certificate of completion'],
     ['Course','AI-ML','VITyarthi'],
     ['Course','Python Programming','VITyarthi']]]
 ];
