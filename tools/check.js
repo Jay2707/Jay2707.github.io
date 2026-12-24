@@ -30,7 +30,7 @@ await Promise.all([
  await p.click('#lap');await w(2800);await is(p,'menu:projects','clicking the laptop dives in');await p.mouse.move(640,400);await p.mouse.wheel(0,-120);await w(2300);await is(p,'hero','scrolling up leaves');
  A(!p.errs.length,'no errors '+p.errs)})(),
 (async()=>{const p=await open({viewport:{width:1536,height:730}});
- const L=await p.$$eval('nav a',e=>e.map(a=>a.href));A(L.some(u=>/github.com\/Jay2707/.test(u))&&L.some(u=>/linkedin.com\/in/.test(u)),'GitHub and LinkedIn tabs');
+ const L=await p.$$eval('nav a',e=>e.map(a=>a.href));A(L.some(u=>/github.com\/Jay2707/.test(u))&&L.some(u=>/linkedin.com\/in/.test(u)),'GitHub and LinkedIn tabs');await p.waitForTimeout(2500);
  for(const [w,h] of [[1536,730],[1440,900],[1024,768],[2560,1080]]){await p.setViewportSize({width:w,height:h});await p.waitForTimeout(200);
   A(await p.evaluate(()=>{const c=document.querySelector('#badge .card').getBoundingClientRect(),t=document.getElementById('hint').getBoundingClientRect(),j=document.getElementById('jay').getBoundingClientRect();return c.right<=innerWidth&&c.bottom<t.top&&t.bottom<=innerHeight&&t.right<=innerWidth&&j.right<c.left+20&&j.bottom>=innerHeight}),`first screen fits ${w}x${h}`)}})(),
 (async()=>{const p=await open({viewport:{width:1280,height:720}});await p.mouse.move(600,300);for(let i=0;i<45;i++){await p.mouse.wheel(0,i<30?40:8);await p.waitForTimeout(16)}await p.waitForTimeout(2500);await is(p,'menu:projects','a long trackpad swipe only dives in')})(),
