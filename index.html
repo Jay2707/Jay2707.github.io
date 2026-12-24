@@ -5,75 +5,53 @@
 <title>Jay, AI-ML Developer</title>
 <meta name="description" content="Jay Prajapati is an AI-ML developer at VIT Bhopal who builds AI web apps that keep working when the model doesn’t.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111'/%3E%3Cpath d='M20 7v11a5 5 0 0 1-10 0' fill='none' stroke='%23fff' stroke-width='4'/%3E%3C/svg%3E">
-<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=7">
-<script>if(!matchMedia('(prefers-reduced-motion:reduce)').matches)document.documentElement.classList.add('live')</script>
+<meta name="theme-color" content="#1b1b1a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b1b1a'/%3E%3Cpath d='M5 12q3 4 6 4h10q3 0 6-4' fill='none' stroke='%23ffba19' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='11' cy='21' r='2.6' fill='%23edece7'/%3E%3Ccircle cx='21' cy='21' r='2.6' fill='%23edece7'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/host-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add(matchMedia('(prefers-reduced-motion:reduce)').matches ? 'calm' : 'live');if(!location.hash&&!scrollY)document.documentElement.classList.add('intro')</script>
 </head>
 <body>
-<header class="nav">
-  <nav aria-label="Pages"><i class="pill"></i><a href="#home">Home</a><a href="#works">Works</a><a href="#proof">Proof</a><a href="#toolkit">Toolkit</a><a href="#path">Path</a></nav>
-  <div class="tabs"><a href="https://github.com/Jay2707" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/jay-prajapati-69884b377/" target="_blank" rel="noopener">LinkedIn</a><a href="mailto:jay27071011@gmail.com" title="jay27071011@gmail.com">Email</a></div>
-  <a class="btn" href="#contact"><span>Contact me</span><b>↗</b></a>
+<a class="skip" href="#work">Skip to work</a>
+<header>
+  <a class="id" href="#top"><b>Jay Prajapati</b><i>AI-ML Developer</i></a>
+  <div class="mid"><p>AI web apps that work when the model doesn’t. I design them and build them.</p>
+  <nav aria-label="Main"><a href="#work">Work</a><a href="#proof">Proof</a><a href="#toolkit">Toolkit</a><a href="#about">About</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav></div>
 </header>
+<div class="cta"><a class="hot" href="mailto:jay27071011@gmail.com">Email me →</a><a href="https://github.com/Jay2707" target="_blank" rel="noopener">GitHub ↗</a><a href="https://www.linkedin.com/in/jay-prajapati-69884b377/" target="_blank" rel="noopener">LinkedIn ↗</a><button class="menu" aria-expanded="false">Menu ↓</button><a class="totop" href="#top">Back to top ↑</a></div>
+<div class="base" aria-hidden="true"><span>IST <i id="clock"></i></span><span class="ride">Scroll to ride, grab the board</span><span>Available for internships</span></div>
+<canvas id="board" aria-hidden="true"></canvas>
+<div class="pick" aria-hidden="true"><b>Skateboard · 3D layer</b><i></i><i></i><i></i><i></i></div>
 
 <main class="stage">
-<section class="page light" id="home" aria-label="Home"><div class="in-page">
-  <div class="portrait" data-depth="14"><img class="shot" src="img/jay.webp" width="950" height="1240" alt="Jay, front facing, in a dark shirt and clear glasses"><img class="scan" src="img/jay-code.webp?v=2" alt=""><div class="lens"><img src="img/jay-code.webp?v=2" alt=""></div></div>
-  <p class="where" data-r>B.Tech CSE (AI-ML)<br>VIT Bhopal University</p>
-  <h1><span class="m"><span>I’M</span></span> <span class="m"><span>JAY</span></span></h1>
-  <div class="about"><p data-r class="tag">(ABOUT)</p><p data-r>I build AI web apps that keep<br>working when the model doesn’t.</p><a data-r class="btn" href="#works">See my work <b>↗</b></a><div class="tabs" data-r><a href="https://github.com/Jay2707" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/jay-prajapati-69884b377/" target="_blank" rel="noopener">LinkedIn</a><a href="mailto:jay27071011@gmail.com" title="jay27071011@gmail.com">Email</a></div></div>
-  <div class="frame" data-r>
-    <div class="dark"><strong class="sm">Everyday stack</strong><span>What I build with</span><ul><li>Python</li><li>Java</li><li>React</li><li>Next.js</li><li>Gemini</li><li>MySQL</li></ul><a href="https://github.com/Jay2707" target="_blank" rel="noopener">View GitHub <b>↗</b></a></div>
-    <div class="photo"><img src="img/close.webp" alt=""><p>Hackathons<em>2026</em></p><strong data-n="4">4</strong><span>Competitions<br>entered this year</span></div>
-  </div>
-  <p class="growth" data-r><i></i>AI-ML + FullStack</p>
-  <p class="avail" data-r>I’m available<br><span class="tag">for internships</span></p>
-  <a class="out" data-r href="https://stadium-pulse-8.vercel.app/" target="_blank" rel="noopener"><span>Live now</span><strong>StadiumPulse<em>2026</em></strong><span class="pic"><img src="img/stadiumpulse.webp?v=3" alt="Stadium seating plan drawn in dots, with one stand picked out"><b>↗</b><i></i></span></a>
-  <p class="plate" data-depth="26"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M2 27 11 7l5 11-4 9zM18 3l11 24H20l-5-11z"/></svg>AI-ML Developer<i></i></p>
-  <div class="bar"><span>LOCAL TIME <em id="clock">IST</em></span><a href="#about">SCROLL DOWN <b>↓</b></a><em>HIMATNAGAR, GUJARAT</em></div>
-</div></section>
-
-<section class="page" id="about" aria-label="About"><canvas aria-hidden="true"></canvas><div class="in-page">
-  <h2 class="words">I build AI web apps that keep working when the model doesn’t. Every one starts with a real problem, and ends as code that anyone can open, read and question.</h2>
-  <p data-r>B.Tech CSE (AI-ML) at VIT Bhopal, from Himatnagar, Gujarat.<br><em>Off screen: sketching, digital art and basketball.</em></p>
-</div></section>
-
-<section class="page light" id="works" aria-label="Works"><div class="in-page">
-  <div class="head"><h2><span class="m"><span>SELECTED</span></span> <span class="m"><span>WORKS</span></span></h2><p data-r class="now" aria-hidden="true"></p></div>
-  <div class="track"></div><div class="line"><i></i></div>
-</div></section>
-
-<section class="page" id="proof" aria-label="Proof"><div class="in-page">
-  <div class="panel">
-    <div class="lead"><h2 data-r>Tested in<br>public, on<br>a real<br>deadline</h2><p data-r>Four competitions this year, and the code for every project is open to read.</p><i class="glass g1" data-r><svg viewBox="0 0 40 40"><path d="M20 6v28M7.900 13l24.200 14M7.900 27l24.200-14"/></svg></i></div>
-    <div class="cards">
-      <article class="c1" data-r><div class="dots"></div><strong class="sm">Open code</strong><span>Every project is on GitHub to read</span></article>
-      <article class="c2" data-r><strong>Top <span data-n="2">2</span>%</strong><span>GenAI Exchange Hackathon</span><svg viewBox="0 0 200 110" aria-hidden="true"><g id="lf"></g><text x="100" y="50">SOLO</text><text x="100" y="68">ENTRY</text></svg><p>Google and Hack2Skill, July 2026.<br>About 42,000 people took part.</p></article>
-      <article class="c3" data-r><img src="img/close.webp" alt="Close black and white portrait of Jay"></article>
-    </div>
-  </div>
-</div></section>
-
-<section class="page light" id="toolkit" aria-label="Toolkit"><div class="in-page"><h2 data-r class="tag">What I work with</h2><div class="rows"></div></div></section>
-
-<section class="page" id="path" aria-label="Path"><div class="in-page">
-  <h2><span class="m"><span>THE PATH</span></span> <span class="m"><span>SO FAR</span></span></h2>
-  <div class="cols"></div>
-</div></section>
-
-<section class="page light" id="contact" aria-label="Contact"><div class="in-page">
-  <h2><span class="m"><span>LET’S</span></span> <span class="m"><span>TALK</span></span></h2>
-  <img class="face" data-depth="18" src="img/face.webp" alt="Jay, smiling, front facing">
-  <div class="left"><p data-r class="tag">I’m available for internships</p><p data-r>Write to me about a project, <br>a hackathon or an internship.</p><a data-r class="btn" href="mailto:jay27071011@gmail.com">jay27071011@gmail.com <b>↗</b></a></div>
-  <div class="right"><a data-r href="https://www.linkedin.com/in/jay-prajapati-69884b377/" target="_blank" rel="noopener">LinkedIn <b>↗</b></a><a data-r href="https://github.com/Jay2707" target="_blank" rel="noopener">GitHub <b>↗</b></a><a data-r href="#home">Back to top <b>↑</b></a></div>
-</div></section>
+<section class="hero" id="top"><p class="k">(01) AI-ML + FullStack</p><p class="say">I build AI apps and the websites around them.<br>Scroll down and the board rides through my work :)</p><h1 aria-label="jay.developer">jay.developer</h1><div class="trail" aria-hidden="true"></div></section>
+<section class="quote" id="proof"><h2><em>“</em>Top 2% of 42,000<em>”</em></h2><p>GenAI Exchange Hackathon · about 42,000 took part</p></section>
+<section class="work" id="work" aria-label="Projects"><div class="track"></div></section>
+<section class="rev"><div class="in"><p class="k tag">Competitions · solo and team</p><figure><img src="img/jay.webp" alt="Jay in glasses and a blue shirt, smiling"><figcaption>Jay Prajapati<span>AI-ML Developer</span><a href="https://www.linkedin.com/in/jay-prajapati-69884b377/" target="_blank" rel="noopener">▶ LinkedIn</a></figcaption></figure><ol></ol></div></section>
+<section class="steps"><ol>
+  <li><b>01</b><h3>AI features</h3><p>Assistants, search and voice, with a backup answer for when the model is down.</p></li>
+  <li><b>02</b><h3>Full stack web</h3><p>React and Next.js in front. Node.js, Express and MySQL behind.</p></li>
+  <li><b>03</b><h3>Data analytics</h3><p>Practised as an intern at InAmigos Foundation, alongside web development.</p></li></ol></section>
+<section class="light" id="toolkit"><div class="in"><p class="k">(04) Toolkit</p><h2>One main thing.<br>AI apps from scratch.</h2><div class="row"><p class="big">Model to screen</p><dl></dl><a class="btn" href="mailto:jay27071011@gmail.com">Email me →</a></div></div></section>
+<div class="grid" aria-hidden="true"></div>
+<div class="sheet"><div class="in">
+  <section class="about" id="about"><div class="world"><img src="img/ledge.webp" alt=""></div><p class="k cap"><span>(05) About</span><span>Fig. 05 · Golden hour, the ledge</span></p><h2>Hi, I’m Jay.</h2>
+    <div class="cols"><p>I’m studying Computer Science with AI and ML at VIT Bhopal University. Most of what I know, I learned by building it: an assistant for a stadium, a warning desk for smoke, a study helper, a voice that answers when you say its name.</p>
+    <p>I like the unglamorous part, what happens when the AI service is slow, wrong or down. I interned in data analytics and web development at InAmigos Foundation, and I help with PR and outreach for the UI/UX Club.</p><dl></dl></div></section>
+  <section class="faq" id="faq"><p class="k">(06) Questions</p><h2>Before you drop in.</h2><ol>
+    <li><h3>Are you open to work?</h3><p>Yes, I’m looking for internships. Email is the quickest way to reach me.</p></li>
+    <li><h3>What have you interned in?</h3><p>Data analytics and web development at InAmigos Foundation. I also completed the VOIS internship, and a four-week internship in emerging technologies with Edunet Foundation, AICTE and IBM SkillsBuild.</p></li>
+    <li><h3>Did you build everything alone?</h3><p>No. StadiumPulse was a solo entry. Precision Agriculture was a university team of six, and it started from a credited open-source app. The Smart VIT Hackathon was with Team Infinity.</p></li>
+    <li><h3>Can I try them?</h3><p>StadiumPulse is live. Its gate and shuttle numbers are simulated. The code for every project here is on GitHub.</p></li>
+    <li><h3>What happens when the AI is down?</h3><p>StadiumPulse tries Gemini, then Groq, then falls back to a built-in answer.</p></li>
+    <li><h3>How do we start?</h3><p>Hit Email me and tell me what you’re working on.</p></li></ol></section>
+</div></div>
+<section class="aside"><h2>A skateboard has nothing to do with AI.</h2><p>You rode one for <span id="px">0</span> px anyway. And saw my projects on the way.</p></section>
+<div class="street"><img src="img/street.webp" alt=""></div>
+<section class="next" id="contact"><div class="in"><h2>Got something to build?</h2><p>Write to me about an internship, a hackathon or a project.</p><a class="btn hotb" href="mailto:jay27071011@gmail.com">Email me →</a></div></section>
+<footer><p class="k">Session’s over</p><a class="mail" href="mailto:jay27071011@gmail.com">jay27071011@gmail.com</a><div class="ls"><div><p class="k">Menu</p><a href="#work">Work</a><a href="#proof">Proof</a><a href="#toolkit">Toolkit</a><a href="#about">About</a><a href="#faq">FAQ</a></div><div><p class="k">Elsewhere</p><a href="https://github.com/Jay2707" target="_blank" rel="noopener">GitHub ↗</a><a href="https://www.linkedin.com/in/jay-prajapati-69884b377/" target="_blank" rel="noopener">LinkedIn ↗</a><p class="k thanks">Design after</p><a href="https://konrad.design/" target="_blank" rel="noopener">konrad.design ↗</a></div></div><p class="end"><span>© 2026 Jay Prajapati</span><span>VIT Bhopal</span><b>Available for internships</b></p></footer>
 </main>
-<div class="shut" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-<script>
-const tick = () => clock.innerHTML = new Date().toLocaleTimeString('en-GB', {timeZone:'Asia/Kolkata'}).replace(/\d/g, '<i>$&</i>') + ' IST';
-tick(); setInterval(tick, 1000);
-</script>
-<script src="data.js?v=2"></script><script src="main.js?v=3"></script>
+<dialog id="case" aria-labelledby="ct"></dialog>
+<script src="data.js"></script><script src="main.js"></script>
 </body>
 </html>
