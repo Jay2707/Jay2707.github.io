@@ -35,7 +35,7 @@ for (let i = 0; i < 90; i++) { const d = h('i'); d.style.transform = `rotateY(${
 const row = $('.recs'), REC = 236, SPINE = 32;
 const recs = Array.from({length:COPIES}, (_, i) => {
   const p = PROJECTS[i % P], r = h('div', 'rec'); r.dataset.i = i; r.style.setProperty('--c', p.color); r.style.setProperty('--k', p.ink);
-  const cover = h('div', 'face cover'); cover.style.backgroundImage = `url(img/covers/${p.id}.webp)`;
+  const cover = h('div', 'face cover'); cover.style.backgroundImage = `url(img/covers/${p.id}.webp?v=7)`;
   r.append(cover);
   for (const side of ['l', 'r']) { const s = h('div', 'face spine ' + side), pic = h('i'); pic.style.backgroundImage = cover.style.backgroundImage; s.append(pic, h('b', '', p.title), h('em', '', String(p.y))); r.append(s); }
   row.append(r); return r;
@@ -66,7 +66,7 @@ function drawProject(i) {
   const ul = h('ul'); p.points.forEach(x => ul.append(h('li', '', x)));
   const ls = h('div', 'ls'); ls.append(...p.links.map(([t, u]) => { const a = link(t, u); a.className = 'btn'; return a; }));
   swap($('.dt'), [h('small', '', p.kind), h('h2', '', p.title), h('small', '', `${d} / ${p.stack}`), h('p', '', p.text), ul, ls]);
-  $('.disc b').style.backgroundImage = `url(img/covers/${p.id}.webp)`;
+  $('.disc b').style.backgroundImage = `url(img/covers/${p.id}.webp?v=7)`;
 }
 
 /* ---------- views ---------- */
