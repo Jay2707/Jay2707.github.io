@@ -1,9 +1,7 @@
 @font-face{font-family:"Inter Tight";src:url(fonts/inter-tight.woff2) format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:"Caveat Brush";src:url(fonts/caveat-brush.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"Archivo Name";src:url(fonts/archivo-name.woff2) format("woff2");font-display:swap}
-@font-face{font-family:"Anton";src:url(fonts/anton.woff2) format("woff2");font-display:swap}
-:root{--ink:#0d0f0e;--n:1px;/* viewport design unit, 1440x900 */
-  --paper:#f3ecdf;--wine:#6e1f2c;--sand:#d9c8a4;--sage:#7f9170;--brown:#2f2523}
+:root{--ink:#0d0f0e;--n:1px;/* viewport design unit, 1440x900 */}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;overflow:hidden;background:#141415;color:#fff;font-family:"Inter Tight",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
@@ -13,22 +11,24 @@ a{color:inherit}
 
 /* scene: one 1440x810 frame, moved and scaled by a single transform */
 .stage{position:fixed;inset:0;overflow:hidden;background:linear-gradient(180deg,#151516 0%,#413f43 33%,#77757b 55%,#aba6af 78%,#c6c2ca 100%)}
-.frame{position:absolute;left:0;top:0;width:1440px;height:810px;transform-origin:0 0}
-.frame.glide{transition:transform 1.6s cubic-bezier(.65,0,.35,1)}
+.frame{will-change:transform;position:absolute;left:0;top:0;width:1440px;height:810px;transform-origin:0 0}
 .frame img{user-select:none;-webkit-user-drag:none}
-.desk{position:absolute;left:var(--dx,0px);top:194px;width:562.5px;height:689px;z-index:2;transition:transform 1.6s cubic-bezier(.7,0,.55,1)}
-.jay{position:absolute;left:580px;top:128px;height:692px;width:auto;z-index:4;transition:transform 1.6s cubic-bezier(.7,0,.55,1);transform-origin:50% 40%}
-.is-case .desk,.diving .desk{transform:translateY(500px)}
-.is-case .jay,.diving .jay{transform:translateX(360px) scale(1.08)}
+.desk{position:absolute;left:var(--dx,0px);top:194px;width:562.5px;height:689px;z-index:2}
+.jay{position:absolute;left:580px;top:128px;height:692px;width:auto;z-index:4;transform-origin:50% 40%}
 
 /* the laptop is laid out at full size and shrunk onto the desk, so its screen is sharp after the dive */
 .lap{position:absolute;left:0;top:0;width:1174px;height:731px;z-index:5;transform-origin:0 0;cursor:pointer}
 .lap::before{content:"";position:absolute;left:3%;right:3%;bottom:1.5%;height:26px;background:rgba(0,0,0,.6);filter:blur(12px);border-radius:50%}
 .lap>img{position:absolute;inset:0;width:100%;height:100%}
-.screen{position:absolute;left:11.86%;top:6.35%;width:76.17%;height:82.7%;overflow:hidden;border-radius:3px;background:#e9e4dc}
-.screen::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.18),rgba(255,255,255,0) 38%);pointer-events:none}
+.screen{position:absolute;left:11.86%;top:6.35%;width:76.17%;height:82.7%;overflow:hidden;border-radius:3px;background:#15161c}
+.lit .screen,.lit .world{background:#e8e6ee}
+.screen::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.08),rgba(255,255,255,0) 38%);pointer-events:none}
 
-body:not(.is-case) .screen{pointer-events:none}
+/* the world is drawn at full size and only ever shrunk, so it stays sharp all the way in */
+.world{position:fixed;inset:0;z-index:30;overflow:hidden;background:#15161c;transform-origin:0 0;pointer-events:none;will-change:transform}
+.is-case .world{pointer-events:auto}
+.inside .world{will-change:auto}
+.inside .stage,.inside .ui{visibility:hidden}
 
 /* wordmark, handwriting, badge */
 .wm{pointer-events:none;position:absolute;left:0;top:24px;width:1440px;height:260px;z-index:3;overflow:visible}
@@ -37,7 +37,6 @@ body:not(.is-case) .screen{pointer-events:none}
 .badge{position:absolute;z-index:2;scale:.9;left:986px;top:-128px;width:582px;height:1030px;transform-origin:288px 0;pointer-events:none}
 .badge img{width:100%;height:100%;display:block}
 .badge .hit{position:absolute;left:160px;top:470px;width:262px;height:440px;pointer-events:auto}
-.is-case .badge .hit,.diving .badge .hit{pointer-events:none}
 .card{position:absolute;left:172px;top:536px;width:238px;height:392px;color:#141615;padding:18px 16px 0}
 .card .h{font-size:30px;line-height:.95;font-weight:800;letter-spacing:-.5px}
 .card .yr{position:absolute;right:16px;top:60px;font-size:11px;font-weight:700}
@@ -53,13 +52,10 @@ nav{display:flex;gap:calc(var(--n)*12);padding:calc(var(--n)*7) calc(var(--n)*30
 .tag{pointer-events:auto;text-decoration:none;background:#fff;color:var(--ink);font-weight:650;font-size:calc(var(--n)*16.5);letter-spacing:-.02em;height:calc(var(--n)*37);padding:0 calc(var(--n)*18);display:flex;align-items:center;white-space:nowrap;box-shadow:0 calc(var(--n)*3) 0 rgba(0,0,0,.18),0 calc(var(--n)*6) calc(var(--n)*14) rgba(0,0,0,.18);transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s}
 .tag:hover{transform:translateY(calc(var(--n)*-2)) rotate(-1.5deg);box-shadow:0 calc(var(--n)*5) 0 rgba(0,0,0,.22),0 calc(var(--n)*10) calc(var(--n)*18) rgba(0,0,0,.2)}
 .tag:active{transform:translateY(calc(var(--n)*1));box-shadow:0 calc(var(--n)*1) 0 rgba(0,0,0,.2)}
-.logo{position:absolute;left:50%;top:calc(var(--n)*14);transform:translateX(-50%);font-weight:600;font-size:calc(var(--n)*19);letter-spacing:.14em;pointer-events:auto;opacity:0;visibility:hidden;transition:opacity .4s}
-.is-case .logo{opacity:1;visibility:visible}
 .hint{position:absolute;left:50%;bottom:calc(var(--n)*16);transform:translateX(-50%);white-space:nowrap;flex-direction:column;text-align:center;line-height:1.5;color:#18181b;font-size:calc(var(--n)*12);letter-spacing:.18em;text-transform:uppercase;font-weight:600;display:flex;gap:calc(var(--n)*10);align-items:center}
 .hint i{width:1.5px;height:calc(var(--n)*22);background:#18181b40;position:relative;overflow:hidden}
 .hint i::after{content:"";position:absolute;left:0;top:-40%;width:100%;height:40%;background:currentColor;animation:drip 1.6s cubic-bezier(.6,0,.4,1) infinite}
 @keyframes drip{to{top:100%}}
-.is-case .hint,.diving .hint{visibility:hidden}
 
 .m-only{display:none}
 .js .pre{opacity:0}
@@ -75,8 +71,6 @@ nav{display:flex;gap:calc(var(--n)*12);padding:calc(var(--n)*7) calc(var(--n)*30
   .m-script{position:absolute;left:8vw;top:calc(12px + var(--n)*96 + 19vw);font-family:"Caveat Brush",cursive;font-size:10.5vw;line-height:1;transform:rotate(-7deg);white-space:nowrap;text-shadow:0 2px 10px rgba(0,0,0,.2)}
   .m-badge{position:absolute;right:-.5vw;top:calc(12px + var(--n)*96 + 3vw);width:27vw;height:48vw;z-index:-1}
   .m-badge .badge{left:0;top:0;scale:var(--mbs,.18);translate:calc(-288px + 13.5vw) 0}
-  .logo{display:none}
-  .is-case .tag,.diving .tag{visibility:hidden}
   .jay{left:390px;top:-150px;height:1060px;z-index:1}
   .hint{left:8vw;bottom:auto;top:calc(12px + var(--n)*96 + 42vw);transform:none;width:auto;flex-direction:row;font-size:12px;color:#fff}
   .hint i{background:#fff5}
