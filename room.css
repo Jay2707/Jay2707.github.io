@@ -125,3 +125,5 @@
 .tall[data-view=page] .count{opacity:0}
 .room:not(.dark) .strip{-webkit-box-reflect:below 5px linear-gradient(transparent 74%,#0000001c)}
 [data-view=detail] .on .spine{visibility:hidden}
+/* no reflection there: it would run into the heading */
+.tall[data-view=page] .strip{-webkit-box-reflect:none}

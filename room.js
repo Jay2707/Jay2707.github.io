@@ -130,8 +130,9 @@ function draw() {
   const turn = r - away*2.2 + (mod(idle + N/2, N) - N/2)*Math.min(1, away*1.6);   // the ring winds into place as the camera arrives
   root.style.setProperty('--g', a > .5 ? blend(TINT, V.shelf.p) : blend(GLOW, r));
   // ring
-  const vel = clamp(V.ring.v, -6, 6), k = tall ? clamp(W/390, .85, 1.5) : 1.3, rs = k*mix(1, tall ? .8 : .98, o)*(1 + a*a*2.4), arc = Math.sin(Math.PI*clamp(o, 0, 1));
-  const rx = tall ? 0 : -(232 + (W - 894)*.13)*o, ry = tall ? mix(-H*.02, -H*.24, o) : mix(26, 6, o);
+  // phones: the open poster fits between the header and the text, which starts at 47%
+  const vel = clamp(V.ring.v, -6, 6), k = tall ? clamp(W/390, .85, 1.5) : 1.3, rs = k*mix(1, tall ? Math.min(.8, (H*.47 - 74)/(308*k)) : .98, o)*(1 + a*a*2.4), arc = Math.sin(Math.PI*clamp(o, 0, 1));
+  const rx = tall ? 0 : -(232 + (W - 894)*.13)*o, ry = tall ? mix(-H*.02, 25 - H*.2456, o) : mix(26, 6, o);
   ring.parentNode.style.visibility = a > .6 ? 'hidden' : '';
   ring.style.setProperty('--v', (vel*(1 - o*.6)).toFixed(3));
   ring.style.transform = `translate3d(${rx}px,${ry}px,${-RAD*.72 - Math.abs(vel)*20 + arc*70}px) scale(${rs}) rotateZ(${vel*-.9}deg) rotateX(${-9*t*(1 - o) - my*5}deg) rotateY(${mx*7 + arc*-26}deg)`;
@@ -221,7 +222,7 @@ $('.mode').onclick = e => { const on = root.classList.toggle('dark'); document.b
 $('.viewb').onclick = e => { front = !front; V.tilt.t = front ? 0 : 1; e.target.textContent = front ? 'Top view' : 'Front view'; wake(); };
 // a round cursor that says what a click will do
 const cur = $('.cur');
-if (!RM) addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; V.mx.t = e.clientX/innerWidth*2 - 1; V.my.t = e.clientY/innerHeight*2 - 1; wake(); });
+if (!RM) addEventListener('pointermove', e => { if (e.pointerType !== 'mouse' || tall) return; V.mx.t = e.clientX/innerWidth*2 - 1; V.my.t = e.clientY/innerHeight*2 - 1; wake(); });
 document.addEventListener('visibilitychange', () => { if (!document.hidden) wake(); });
 root.addEventListener('pointermove', e => {
   if (e.pointerType !== 'mouse') return; const b = root.getBoundingClientRect(), c = e.target.closest('.card3,.rec');
