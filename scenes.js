@@ -1,6 +1,6 @@
 /* What the brushes paint in the hero. Each scene is layers of [colour, width, points, quick?] on a 1360 x 600 board. */
 const SCENES = (() => {
-  const C = { yellow: "#ffc81e", orange: "#ff6238", green: "#3dbb62", blue: "#1b3fe0", black: "#14141a", white: "#fffdf6", leaf: "#0f6b37", deep: "#0a4a27", brown: "#8a4b1f" };
+  const C = { yellow: "#e3c88f", orange: "#c9785f", green: "#a9bb95", blue: "#6e1f2c", black: "#2a2020", white: "#fdf9f0", leaf: "#5f7d58", deep: "#40593f", brown: "#8a4b1f" };
   const ground = (c, skew = 0) => Array.from({ length: 6 }, (_, i) => {
     const y = 46 + i * 102, row = [[-60, y + skew], [450, y - 8], [900, y + 10], [1420, y - skew]];
     return [c, 146, i % 2 ? row.reverse() : row];

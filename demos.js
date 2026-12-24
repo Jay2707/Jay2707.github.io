@@ -75,7 +75,7 @@
   picks[0].click();
 
   /* Skills, each tied to the project that used it */
-  const NAMES = ["StadiumPulse", "BRICS Climate", "Precision Agriculture"], PAINT = ["yellow", "orange", "green"];
+  const NAMES = ["StadiumPulse", "BRICS Climate", "Precision Agriculture"], PAINT = ["wheat", "clay", "sage"];
   const SKILLS = [
     ["React", 1, 1, 1], ["Next.js", 1, 0, 0], ["TypeScript", 0, 1, 1], ["Tailwind CSS", 1, 1, 1],
     ["Node and Express", 0, 1, 1], ["MySQL", 0, 1, 1], ["Language model APIs", 1, 1, 1], ["Automated tests", 1, 1, 0],
