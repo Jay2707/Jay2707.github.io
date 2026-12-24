@@ -104,8 +104,9 @@ function draw() {
   if (si !== secNow) drawSection(si);
   if (pi !== proNow) drawProject(pi);
   // ring
-  const k = tall ? clamp(W/390, .85, 1.5) : 1.2, rs = k*mix(1, tall ? .8 : 1, o);
-  const rx = tall ? 0 : -232*o, ry = (tall ? mix(-H*.02, -H*.24, o) : mix(24, 14, o)) - a*H*.55;
+  // phones: the open poster fits between the header and the text, which starts at 47%
+  const k = tall ? clamp(W/390, .85, 1.5) : 1.2, rs = k*mix(1, tall ? Math.min(.8, (H*.47 - 74)/(308*k)) : 1, o);
+  const rx = tall ? 0 : -232*o, ry = (tall ? mix(-H*.02, 25 - H*.2456, o) : mix(24, 14, o)) - a*H*.55;
   ring.parentNode.style.visibility = a > .995 ? 'hidden' : '';
   ring.style.transform = `translate3d(${rx}px,${ry}px,${-RAD*.72}px) scale(${rs}) rotateX(${-9*t*(1 - o)}deg)`;
   dots.style.transform = `rotateY(${-r*STEP}deg)`; dots.style.opacity = 1 - o;
