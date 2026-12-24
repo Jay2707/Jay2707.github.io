@@ -16,7 +16,7 @@ const SCENES = (() => {
       name: "Jay Prajapati", href: "#about",
       alt: "A painted portrait of Jay Prajapati, smiling, in clear-framed glasses and a navy top",
       // both are 1360 x 600, so a stroke can use them as its paint
-      images: { sketch: "img/jay-sketch.webp", photo: "img/jay.webp" },
+      images: { sketch: "img/jay-sketch.webp", photo: "img/jay.webp?v=first" },
       strokes({ sketch, photo }) {
         const rows = (c, wet, n) => Array.from({ length: n }, (_, i) => {
           const h = 600 / n, y = h * (i + 0.5), half = 235 + 200 * Math.max(0, (y - 380) / 220);
