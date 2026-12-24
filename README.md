@@ -8,7 +8,7 @@ Scroll into the laptop to find a turning ring of six posters and a shelf of seve
 - **Change the words:** everything about me and my projects is in `data.js`
 - **Check it:** `node tools/check.js` (needs Playwright)
 
-The layout is based on the Noctara template from MotionSites. The fonts, Inter Tight, Archivo and Caveat Brush, are open source.
+The layout is based on the Noctara template from MotionSites. The fonts, Inter Tight, Archivo, Caveat Brush and Anton, are open source.
 
 ## The first version
 
