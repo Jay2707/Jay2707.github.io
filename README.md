@@ -10,8 +10,9 @@ Seven full-screen pages in black and white. Scrolling moves from one to the next
 
 The layout is based on the Orvante template from MotionSites. The fonts, Inter Tight and Archivo, are open source.
 
-## Earlier versions
+## Other versions
 
+- [`skateboard-version`](https://github.com/Jay2707/Jay2707.github.io/tree/skateboard-version): a 3D skateboard rides through the projects
 - [`laptop-version`](https://github.com/Jay2707/Jay2707.github.io/tree/laptop-version): the laptop on a desk
 - [`fly-through-version`](https://github.com/Jay2707/Jay2707.github.io/tree/fly-through-version): the laptop with 3D artwork
 - [`first-portfolio`](https://github.com/Jay2707/Jay2707.github.io/tree/first-portfolio): my first one
