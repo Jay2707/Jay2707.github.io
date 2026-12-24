@@ -2,10 +2,13 @@
 
 My portfolio: https://jay2707.github.io
 
-Three projects, each with a small demo you can try to break. Plain HTML, CSS and JavaScript with a canvas. No libraries and no build step.
+Scroll into the laptop to see three projects and my contact links. Plain HTML, CSS and JavaScript. No libraries and no build step.
 
 - **Run it:** `python3 -m http.server`, then open http://localhost:8000
-- **Check the demo rules:** `node tools/check.js`
-- **Change the display font:** `tools/trace.py` turns its letters into the brush strokes in `strokes.js`
+- **Check it:** `node tools/check.js` (needs Playwright)
 
-The fonts, Dela Gothic One and Figtree, are under the SIL Open Font License.
+The layout is based on the Noctara template from MotionSites. The fonts, Inter Tight, Caveat Brush and Anton, are open source.
+
+## The first version
+
+My first portfolio is kept on the [`first-portfolio`](https://github.com/Jay2707/Jay2707.github.io/tree/first-portfolio) branch. To put it back online, open Settings, then Pages, and change the branch from `main` to `first-portfolio`.
