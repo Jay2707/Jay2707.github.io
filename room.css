@@ -106,7 +106,7 @@
 .tall .pagebox,.tall .detail{left:22px;right:22px;width:auto;top:47%;bottom:0;display:block;overflow-y:auto;touch-action:pan-y;user-select:text;padding-bottom:24px}
 .tall h2{font-size:42px}
 .tall .dt h2{font-size:40px}
-.tall .thumbs button{width:44px}
+.tall .thumbs button{flex:1;max-width:44px;height:auto;aspect-ratio:3/4}
 .tall .btn{min-height:44px}
 .tall .cap{left:14px;right:14px;width:auto;margin:0;top:61%}
 .tall .cap h2{font-size:35px}

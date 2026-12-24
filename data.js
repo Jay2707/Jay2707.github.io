@@ -38,6 +38,8 @@ const SECTIONS = [
    note:'Four competitions this year and one college club.'},
   {id:'education', title:'Education', rows:[['College','VIT Bhopal University'],['Degree','B.Tech, CSE (AI-ML)'],['Class of','2029'],['CGPA','9.16 in first year'],['Coursework','Java and OOP, operating systems, digital logic, discrete mathematics']],
    note:'Most of what I study ends up as a project on the shelf.'},
+  {id:'certifications', title:'Certifications', rows:[['Sep 2026','Internship in Emerging Technologies, 4 weeks. Agentic AI, cyber security and quantum computing'],['Issued by','Edunet Foundation with AICTE and IBM SkillsBuild'],['VITyarthi','AI-ML'],['VITyarthi','Python Programming'],['More','See them on LinkedIn',LINKEDIN]],
+   note:'Certificates from courses and training alongside my degree.'},
   {id:'skills', title:'Toolkit', rows:[['Languages','Python, Java, JavaScript, TypeScript, SQL'],['AI and ML','Gemini, Groq, OpenAI, watsonx, LlamaIndex, TensorFlow'],['Web','React, Next.js, Express, tRPC, Tailwind CSS'],['Data','MySQL, Drizzle, Milvus'],['Testing','Jest, Vitest'],['Tools','Git, GitHub, Vercel, Streamlit']],
    note:'Each of these is in a project I have worked on.'},
   {id:'contact', title:'Contact', rows:[['Email',EMAIL,'mailto:'+EMAIL],['LinkedIn','jay-prajapati',LINKEDIN],['GitHub','Jay2707',GH.slice(0,-1)]],

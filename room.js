@@ -1,4 +1,4 @@
-/* The world inside the laptop: a ring of six posters, a page for each, and a shelf of projects. */
+/* The world inside the laptop: a ring of posters, a page for each, and a shelf of projects. */
 const Room = (() => {
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const MON = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];

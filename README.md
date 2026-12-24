@@ -2,7 +2,7 @@
 
 My portfolio: https://jay2707.github.io
 
-Scroll into the laptop to find a turning ring of six posters and a shelf of seven projects. Plain HTML, CSS and JavaScript. No libraries and no build step.
+Scroll into the laptop to find a turning ring of seven posters and a shelf of seven projects. Plain HTML, CSS and JavaScript. No libraries and no build step.
 
 - **Run it:** `python3 -m http.server`, then open http://localhost:8000
 - **Change the words:** everything about me and my projects is in `data.js`

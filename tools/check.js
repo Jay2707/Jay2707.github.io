@@ -17,7 +17,7 @@ await Promise.all([
  for(let i=0;i<7;i++){A(await inside(p,'.dt','.detail')&&await p.$eval('.dt h2',e=>e.scrollWidth<=e.clientWidth),'project details fit '+await st(p));await p.keyboard.press('ArrowRight');await w(1100)}
  A(!p.errs.length,'no errors '+p.errs)})(),
 (async()=>{const p=await open({viewport:{width:1280,height:720}}),w=t=>p.waitForTimeout(t);
- await p.click('#navContacts');await w(2700);await is(p,'page:contact','contacts goes straight to contact');
+ await p.click('#navContacts');await w(2700);await is(p,'page:contact','contacts goes straight to contact');for(const k of ['skills','certifications']){await p.keyboard.press('ArrowLeft');await w(1300);await is(p,'page:'+k,k+' page');A(await inside(p,'.pagebox .thumbs','.room')&&await inside(p,'.pagetext h2','.room'),k+' page fits')}await p.keyboard.press('ArrowRight');await w(1000);await p.keyboard.press('ArrowRight');await w(1300);
  const L=await p.$$eval('.pagetext a',e=>e.map(a=>a.href));A(/mailto:jay/.test(L)&&/linkedin/.test(L)&&/Jay2707/.test(L),'email, LinkedIn and GitHub links');
  A(await p.evaluate(()=>[...document.querySelectorAll('.pagetext a')].every(a=>{const r=a.getBoundingClientRect();return document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)===a})),'contact links can be clicked');
  await p.click('.menubar .back');await w(500);await p.click('.mode');A(await p.evaluate(()=>document.getElementById('room').classList.contains('dark')),'dark mode');await p.click('.viewb');await w(700);
