@@ -20,7 +20,7 @@ $('.grid').innerHTML = TILES.map((t, i) => `<div class="tile${i == 7 ? ' new' : 
 const dlg = $('#case');
 const show = i => { const p = PROJECTS[i], n = (i + 1) % PROJECTS.length;
   dlg.innerHTML = `<div class="case"><img src="img/${p.id}.webp" alt=""><div><p class="k"><b>${p.kind}</b> · ${MON[p.m]} ${p.y}</p><h2 id="ct">${p.title}</h2><p>${p.text}</p><ul>${p.points.map(x => `<li>${x}</li>`).join('')}</ul><p class="k">${p.stack}</p><div class="to">${p.links.map(([t, u]) => `<a href="${u}" target="_blank" rel="noopener">${t} ↗</a>`).join('')}</div><div class="nx"><button data-x>Close</button><button data-i="${n}">Next: ${PROJECTS[n].title} →</button></div></div></div>`;
-  dlg.scrollTop = 0; if (!dlg.open) dlg.showModal(); };
+  if (!dlg.open) dlg.showModal(); dlg.scrollTop = 0; };
 addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (b) show(+b.dataset.i); else if (e.target === dlg || e.target.closest('[data-x]')) dlg.close(); });
 /* on hover the letters of a link shuffle, then settle back into the same words from left to right */
 const busy = new Map(), settle = a => { const b = busy.get(a); if (!b) return; cancelAnimationFrame(b.id); b.nodes.forEach((n, i) => n.nodeValue = b.text[i]); busy.delete(a); };
