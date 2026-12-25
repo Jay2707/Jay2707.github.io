@@ -85,7 +85,7 @@
 .index{position:absolute;inset:74px 44px 20px;opacity:0;visibility:hidden;transform:translateY(16px);transition:opacity .3s,transform .4s,visibility 0s .3s}
 [data-view=index] .index{opacity:1;visibility:visible;transform:none;transition-delay:.15s,.15s,0s}
 .index ol{list-style:none;margin-top:12px}
-.index li button{display:grid;grid-template-columns:44px 1.2fr 1fr 90px;align-items:center;width:100%;min-height:55px;text-align:left;border-top:1.5px solid color-mix(in srgb,var(--ink) 22%,transparent);transition:padding .25s,color .25s}
+.index li button{display:grid;grid-template-columns:44px 1.2fr 1fr 90px;align-items:center;width:100%;min-height:46px;text-align:left;border-top:1.5px solid color-mix(in srgb,var(--ink) 22%,transparent);transition:padding .25s,color .25s}
 .index li button:hover{padding-left:12px;color:var(--wine)}
 .index li b{font:400 25px/1 "Anton",Impact,sans-serif}.index li i{font-style:normal;color:var(--soft);font-weight:650}.index li span{font-weight:550}.index li span:last-child{text-align:right}
 

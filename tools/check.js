@@ -13,8 +13,8 @@ await Promise.all([
  await wh(120);await is(p,'page:experience','scroll moves to the next page');A(await inside(p,'.pagebox .thumbs','.room')&&await inside(p,'.pagetext h2','.room'),'the longest page fits the screen');
  await p.keyboard.press('Escape');await w(700);await is(p,'menu:experience','Escape goes up one level');
  await wh(-120);await wh(-120);await is(p,'menu:projects','scroll back');await p.keyboard.press('Enter');await w(1800);await is(p,'shelf:stadiumpulse','Projects opens the shelf');
- await wh(120);await is(p,'shelf:brics','scroll moves along the shelf');await p.mouse.click(720,420);await w(1500);await is(p,'detail:brics','click opens a project');
- for(let i=0;i<7;i++){A(await inside(p,'.dt','.detail')&&await p.$eval('.dt h2',e=>e.scrollWidth<=e.clientWidth),'project details fit '+await st(p));await p.keyboard.press('ArrowRight');await w(1100)}
+ await wh(120);await is(p,'shelf:clarus','scroll moves along the shelf');await p.mouse.click(720,420);await w(1500);await is(p,'detail:clarus','click opens a project');
+ for(let i=0;i<9;i++){A(await inside(p,'.dt','.detail')&&await p.$eval('.dt h2',e=>e.scrollWidth<=e.clientWidth),'project details fit '+await st(p));await p.keyboard.press('ArrowRight');await w(1100)}
  A(!p.errs.length,'no errors '+p.errs)})(),
 (async()=>{const p=await open({viewport:{width:1280,height:720}}),w=t=>p.waitForTimeout(t);
  await p.click('#navContacts');await w(2700);await is(p,'page:contact','contacts goes straight to contact');for(const k of ['skills','certifications']){await p.keyboard.press('ArrowLeft');await w(1300);await is(p,'page:'+k,k+' page');A(await inside(p,'.pagebox .thumbs','.room')&&await inside(p,'.pagetext h2','.room'),k+' page fits')}await p.keyboard.press('ArrowRight');await w(1000);await p.keyboard.press('ArrowRight');await w(1300);
@@ -22,10 +22,10 @@ await Promise.all([
  A(await p.evaluate(()=>[...document.querySelectorAll('.pagetext a')].every(a=>{const r=a.getBoundingClientRect();return document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)===a})),'contact links can be clicked');
  await p.click('.menubar .back');await w(500);await p.click('.mode');A(await p.evaluate(()=>document.getElementById('room').classList.contains('dark')),'dark mode');await p.click('.viewb');await w(700);
  await p.click('#navWork');await w(1500);await p.mouse.click(640,400);await w(1700);await p.click('.burger');await w(700);await is(p,'index:stadiumpulse','project list');A(await inside(p,'.index ol','.room'),'the list fits');
- await p.click('.index li:nth-child(7) button');await w(1900);await is(p,'detail:jarvis','list opens the right project');
+ await p.click('.index li:nth-child(9) button');await w(1900);await is(p,'detail:jarvis','list opens the right project');
  await p.click('.archbar .back');await w(700);await p.click('.nx');await w(1200);await is(p,'shelf:stadiumpulse','the shelf loops round');
  const r=await p.evaluate(()=>{const b=document.getElementById('room').getBoundingClientRect();return[b.left,b.top,b.width,b.height]});
- await p.mouse.move(r[0]+r[2]*.7,r[1]+r[3]*.45);await p.mouse.down();await p.mouse.move(r[0]+r[2]*.5,r[1]+r[3]*.45,{steps:6});await p.mouse.up();await w(1300);await is(p,'shelf:brics','drag moves the shelf');
+ await p.mouse.move(r[0]+r[2]*.7,r[1]+r[3]*.45);await p.mouse.down();await p.mouse.move(r[0]+r[2]*.5,r[1]+r[3]*.45,{steps:6});await p.mouse.up();await w(1300);await is(p,'shelf:clarus','drag moves the shelf');
  for(let i=0;i<2;i++){await p.keyboard.press('Escape');await w(i?2300:900)}await is(p,'hero','Escape twice returns to the desk');
  await p.click('#lap');await w(2600);await is(p,'menu:projects','clicking the laptop dives in');await p.mouse.move(640,400);await p.mouse.wheel(0,-120);await w(2300);await is(p,'hero','scrolling up leaves');
  A(!p.errs.length,'no errors '+p.errs)})(),
