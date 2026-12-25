@@ -14,7 +14,7 @@ $$('a[href^="mailto:"]').forEach(a => a.addEventListener('click', () => navigato
 
 if (LIVE) (() => {
 const pages = $$('.page'), inner = pages.map(p => $('.in-page', p)), N = pages.length, stage = $('.stage'), nav = $('.nav'), links = $$('nav a'), pill = $('.pill');
-const HOLD = [.35, 1.3, 4, .7, 1.4, .7, .25], fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
+const HOLD = [.35, 1.3, 5.1, .7, 1.4, .7, .25], fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), ease = t => t*t*(3 - 2*t), mix = (a, b, t) => a + (b - a)*t;
 const track = $('.track'), cards = $$('.card'), arts = $$('.art img'), rows = $$('.row>div'), plate = $('.plate'), portrait = $('.portrait'), now = $('.now'), bar = $('.line i');
 const words = $('.words'); words.innerHTML = words.textContent.split(' ').map(w => `<span>${w}</span>`).join(' '); const ws = $$('span', words);

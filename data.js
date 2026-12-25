@@ -5,6 +5,14 @@ const PROJECTS = [
    text:'One AI assistant for a World Cup stadium. Fans, volunteers and staff each get their own role, and it still answers when the AI services are down. Built solo for the GenAI Exchange Hackathon.',
    points:['Six roles share a single API route','Tries Gemini, then Groq, then a built-in answer','25 passing tests; gate and shuttle numbers are simulated'],
    links:[['Open the live app','https://stadium-pulse-8.vercel.app/'],['View on GitHub',GH+'Stadium-Pulse']]},
+  {id:'clarus', title:'Clarus', kind:'Insurance policy reader', stack:'React, TypeScript, ONNX Runtime', y:2026, m:12,
+   text:'Ask your insurance policy a question. Clarus finds the clause that pays, then the limits, waiting periods and exclusions that cut it down, and marks each one on the PDF page.',
+   points:['Runs in the browser, so the PDF is never uploaded','Follows the clauses each answer points to, not just similar words','Found every clause needed for 24 of 28 unseen questions on a made-up travel policy'],
+   links:[['Open the live app','https://jay2707.github.io/clarus/'],['View on GitHub',GH+'clarus']]},
+  {id:'hunch', title:'Hunch', kind:'AI writing checker', stack:'JavaScript, ONNX Runtime', y:2026, m:12,
+   text:'Check what an AI wrote before you send it. Hunch ties each sentence to its line in the source document, and shows which ones hold, which say something else and which aren’t there at all.',
+   points:['Runs in the browser, with no account and no server','Caught 99% of changed numbers and dates in a test on real AI summaries','Still misses subtle mistakes, such as two names swapped'],
+   links:[['Open the live app','https://jay2707.github.io/hunch/'],['View on GitHub',GH+'hunch']]},
   {id:'brics', title:'BRICS Climate', kind:'Early-warning web app', stack:'React, TypeScript, MySQL', y:2026, m:8,
    text:'A warning desk for smoke and bad air that crosses borders. Local reports are checked, turned into a briefing, and sent only after a person approves them. A hackathon prototype.',
    points:['Five cities and five roles, checked on the server','No alert goes out without a recorded approval','Typed from the database to the screen'],
@@ -32,7 +40,7 @@ const PROJECTS = [
 ];
 const TOOLS = [
   ['Languages','Python, Java, C, C++, JavaScript, TypeScript'],
-  ['AI and ML','Gemini, Groq, OpenAI, watsonx, LlamaIndex, TensorFlow'],
+  ['AI and ML','Gemini, Groq, OpenAI, watsonx, LlamaIndex, TensorFlow, ONNX Runtime'],
   ['Web','HTML, CSS, React, Next.js, Tailwind CSS, Framer Motion'],
   ['Backend','Node.js, Express, REST APIs, SQL, MySQL'],
   ['Tools','Git, GitHub, Vite, Vercel, Streamlit, IBM Cloud']
