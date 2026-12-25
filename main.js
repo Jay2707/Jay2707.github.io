@@ -38,13 +38,21 @@ const tick = () => $('#clock').textContent = new Date().toLocaleTimeString('en-G
 if (LIVE) (() => {
 const root = document.documentElement, L = {}; for (const n of ['hero','quote','work','rev','steps','light','grid','sheet','aside','street','next']) L[n] = $('.' + n); L.foot = $('footer');
 const track = $('.track'), items = $$('.item'), fig = $('.rev figure'), tag = $('.rev .tag'), quotes = $('.rev ol'), steps = $$('.steps li'), stepBox = $('.steps ol'), inner = $('.sheet>.in'), tiles = $$('.tile'), base = $('.base'), nav = $$('header nav a');
-let W, H, ph, R, T, sheetH, figH, revH, G, Rw, end;
+let W, H, ph, tall, U, D, low, T, sheetH, figH, revH, G, Rw, end;
 const JAY = window.JAY = {p:0, n:items.length, y:0, v:0, ty:0, slope:0};
+/* The projects are placed in a small 3D world, measured in boards: a floor, a ring of radius 2.2 around you and a camera 7 degrees up that looks a little down. */
+const TAN = 2*Math.tan(Math.PI/18), RING = 2.2, TURN = 1.7*1.52/RING, BACK = .85;
+function stand() {
+  tall = W < H; const up = (ph ? 9 : 7)*Math.PI/180; D = Math.max(.822/(ph ? .56 : W < 1200 ? .42 : .36)/(TAN*W/H), 4.43); U = H/(TAN*D); low = TAN*D*(tall ? .16 : .27); JAY.U = U; JAY.floor = .5 + low*Math.cos(up)/(TAN*(D + low*Math.sin(up)));
+  L.work.style.perspective = H/TAN + 'px'; track.style.transform = `rotateX(${-up}rad)`; track.style.setProperty('--u', U + 'px'); track.classList.toggle('tall', tall);
+  const pw = tall ? 1.235 : 1.105, room = Math.min(2.8, W/U*(D + 1)/D - .25);   // wider than 2.8 and neighbouring pictures would cut into each other
+  items.forEach((e, i) => { const [k, h, pic] = e.firstElementChild.children, side = i % 2 ? -1 : 1, two = h.classList.contains('two'); h.style.fontSize = '100px'; const wide = h.offsetWidth/100, em = Math.min(tall ? (two ? .22 : .28) : two ? .36 : .5, (tall ? 1.2 : room - pw - .04)/wide), w = wide*em, all = tall ? pw : w + .04 + pw, off = tall ? 0 : side*all*.24/(D*2 + 2.06);   // the name always fits beside its picture; off = the name is further away, so it looks smaller and the pair moves over
+    h.style.fontSize = em*U + 'px'; h.style.left = (tall ? -w/2 : side > 0 ? -all/2 - off : all/2 - w - off)*U + 'px'; pic.style.left = (tall ? -pw/2 : side > 0 ? all/2 - pw - off : -all/2 - off)*U + 'px'; k.style.left = (-all/2 - off)*U + 'px'; k.style.width = all*U + 'px'; k.style.bottom = (tall ? .85 + em*(two ? 2 : 1.05) : Math.max(.725, em*(two ? 2 : 1)) + .05)*U + 'px'; }); }
 /* T holds the scroll position where each scene starts */
 function measure() {
   const keep = T && Object.keys(T).findLast(k => T[k] <= scrollY), part = keep ? (scrollY - T[keep])/H : 0;
   W = innerWidth; H = $('.stage').clientHeight; ph = W < 760; JAY.W = W; JAY.H = H; JAY.ph = ph;
-  R = W*(ph ? .8 : .68); items.forEach(e => { const h = $('h3', e); h.style.fontSize = ''; const w = h.offsetWidth, rest = ph ? 0 : e.offsetWidth - w; h.style.fontSize = parseFloat(getComputedStyle(h).fontSize)*Math.min(1, (W*(ph ? .84 : .88) - rest)/w) + 'px'; });   // every project fits the screen
+  stand();
   sheetH = inner.offsetHeight; figH = fig.offsetHeight; revH = quotes.offsetHeight + (ph ? figH + H*.12 : 0);
   T = {top:0}; T.work = H*1.1; T.proof = T.work + (ph ? 470 : 680)*items.length; T.rev = T.proof + H*1.1; T.steps = T.rev + revH + H*.95; T.light = T.steps + 1300; T.toolkit = T.light + H*.65 + 1400; T.sheet = T.toolkit + H*1.6; JAY.slope = ph ? W*.5 : H*.51; L.light.style.setProperty('--sl', JAY.slope + 'px'); T.about = T.sheet + H*.55; T.faq = T.about + $('.faq').offsetTop - H*.02; T.shrink = T.about + sheetH - H; T.board = T.shrink + 900; T.aside = T.board + 900; T.zoom = T.aside + 1100; T.contact = T.zoom + 1000; T.foot = T.contact + H*.45; end = T.foot + H;
   document.body.style.height = end + H + 'px'; JAY.T = T; JAY.faqTop = $('.faq').offsetTop; JAY.faqList = $('.faq ol').offsetTop; JAY.sheetH = sheetH;
@@ -54,17 +62,18 @@ function measure() {
   dispatchEvent(new Event('measured'));
 }
 const on = (n, v) => { const e = L[n]; if (e.on !== v) { e.on = v; e.classList.toggle('show', v); e.inert = !v; } return v; }, put = (e, x, y, s = '') => e.style.transform = `translate3d(${x}px,${y}px,0)${s}`, pr = (y, a, b) => clamp((y - a)/(b - a));
-let cur = 0, last = 0, hot = '';
+let cur = 0, last = 0, hot = '', turned = 0, bow = 0;
 function frame(t) {
   requestAnimationFrame(frame); const dt = Math.min(.1, (t - last)/1000); last = t; const goal = Math.min(scrollY, end); cur += (goal - cur)*(1 - Math.exp(-dt*8)); if (Math.abs(goal - cur) < .3) cur = goal; const y = cur; JAY.y = y; JAY.v = goal - y;
 
   if (on('hero', y < H*.95)) put(L.hero, 0, -y);
-  // projects: they hang on the inside of a big drum around you, and scrolling turns it
-  const at0 = pr(y, T.work, T.proof)*items.length, come = ease(pr(y, H*.7, H*1.15)); JAY.p = Math.min(at0, items.length - 1);
-  if (on('work', y > H*.7 && y < T.proof)) { L.work.style.opacity = Math.min(come, pr(y, T.proof, T.proof - 160));
-    items.forEach((e, i) => { const a = i - at0, d = Math.abs(a), [k, h, pic] = e.firstElementChild.children; e.style.visibility = d > 1.2 ? 'hidden' : 'inherit'; if (d > 1.2) return;
-      e.style.transform = `translateZ(${R - (1 - come)*650}px) rotateY(${-a*1.175}rad) translateZ(${-R}px)`; k.style.opacity = h.style.opacity = ease(clamp(1 - d*1.25));
-      pic.style.filter = d < .02 ? 'none' : `brightness(${clamp(1.02 - d*.6, .2)}) grayscale(${clamp(d*1.3)})`; }); }
+  // projects: scrolling turns the ring you stand in, and the pictures bow like paper while it moves
+  const come = ease(pr(y, H*.7, H*1.15)), before = turned, want = pr(goal, T.work, T.proof)*items.length; turned += (want - turned)*(1 - Math.exp(-dt*4.5)); if (Math.abs(want - turned) < .0005 || L.work.on === false) turned = want; JAY.p = Math.min(turned, items.length - 1);
+  if (on('work', y > H*.7 && y < T.proof)) { L.work.style.opacity = Math.min(come, pr(y, T.proof, T.proof - 160)); const speed = dt ? (turned - before)/dt : 0, b = Math.sign(speed)*(1 - Math.exp(-((speed/2.6) ** 2))); bow += (b - bow)*(1 - Math.exp(-dt*(Math.abs(b) > Math.abs(bow) ? 14 : 9))); if (Math.abs(bow) < .004) bow = 0;
+    const edge = v => .04*U*(1 + bow*.95*(1 - v*v)), rows = [-1, -.75, -.5, -.25, 0, .25, .5, .75, 1], shape = bow ? `polygon(${rows.map(v => `${edge(v)}px ${(v + 1)*50}%`)},${rows.toReversed().map(v => `calc(100% - ${.08*U - edge(v)}px) ${(v + 1)*50}%`)})` : ''; track.style.setProperty('--shape', shape || `inset(0 ${.04*U}px)`);
+    items.forEach((e, i) => { const a = i - turned, d = Math.abs(a), q = a*TURN, [k, h, pic] = e.firstElementChild.children; e.style.visibility = d > 1.6 ? 'hidden' : 'inherit'; if (d > 1.6) return;
+      e.style.transform = `translate3d(${RING*Math.sin(q)*U}px,${low*U}px,${(RING - BACK - RING*Math.cos(q) - (1 - come)*1.6)*U}px) rotateY(${-q}rad)`; k.style.opacity = h.style.opacity = ease(clamp(1 - d*1.25));
+      pic.style.filter = d < .02 ? 'none' : `brightness(${clamp(1 - d*.6, .2)}) grayscale(${clamp(d*1.3)})`; }); }
   // the headline waits until the last project has left the screen
   if (on('quote', y > T.proof && y < T.rev + H*.35)) { L.quote.style.opacity = Math.min(pr(y, T.proof, T.proof + H*.3), 1 - pr(y, T.rev, T.rev + H*.3)); put(L.quote, 0, (1 - ease(pr(y, T.proof, T.proof + H*.35)))*H*.07 - pr(y, T.rev, T.rev + H*.35)*H*.12); }
   // competitions scroll on the right while the picture waits on the left
@@ -116,7 +125,7 @@ if (matchMedia('(hover:hover)').matches) (() => {
   track.addEventListener('pointerout', e => { if (e.target.closest('.f') && !e.relatedTarget?.closest?.('.f')) to = at = null; });
 })();
 /* pictures follow the mouse on the first page */
-let lx = 0, ly = 0, nth = 0; addEventListener('pointermove', e => { if (e.pointerType !== 'mouse' || cur > H*.3 || Math.hypot(e.clientX - lx, e.clientY - ly) < 90 || root.classList.contains('intro')) return; lx = e.clientX; ly = e.clientY; const i = new Image(); i.src = `img/${PROJECTS[nth++ % PROJECTS.length].id}.webp`; i.alt = ''; i.style.cssText = `left:${lx - 128}px;top:${ly + cur - 80}px`; i.onanimationend = () => i.remove(); $('.trail').append(i); });
+let lx = 0, ly = 0, nth = 0; addEventListener('pointermove', e => { if (e.pointerType !== 'mouse' || cur > H*.3 || Math.hypot(e.clientX - lx, e.clientY - ly) < 90 || root.classList.contains('intro')) return; const top = Math.max($('header .mid').getBoundingClientRect().bottom, $('.cta').getBoundingClientRect().bottom) + 14, end = base.getBoundingClientRect().top - 14; if (e.clientY < top || e.clientY > end || end - top < 160) return; lx = e.clientX; ly = e.clientY; const i = new Image(); i.src = `img/${PROJECTS[nth++ % PROJECTS.length].id}.webp`; i.alt = ''; i.style.cssText = `left:${lx - 128}px;top:${clamp(ly - 80, top, end - 160) + cur}px`; i.onanimationend = () => i.remove(); $('.trail').append(i); });
 
 /* the name lights up small in the middle, then grows into place while the board rolls in */
 const name = $('h1'), word = name.textContent; if (scrollY > 9) root.classList.remove('intro'); const intro = root.classList.contains('intro'); if (intro) { name.innerHTML = [...word].map(c => `<i>${c}</i>`).join(''); $$('i', name).forEach((e, i) => setTimeout(() => e.classList.add('on'), 60 + i*65)); }
@@ -127,7 +136,7 @@ const noBoard = e => { console.warn(e.message); root.classList.add('noboard'); }
 document.fonts.ready.then(async () => {
   measure(); addEventListener('resize', () => { if (innerWidth !== W || $('.stage').clientHeight !== H) measure(); });   // a phone's address bar also fires this
   const again = performance.getEntriesByType('navigation')[0]?.type !== 'navigate'; if (location.hash && !(again && scrollY)) go(location.hash); cur = scrollY; requestAnimationFrame(frame);
-  await Promise.all([wait(intro ? 1150 : 0), fast3D() ? Promise.race([import('./board.js').then(m => m.start()).catch(noBoard), wait(1500)]) : noBoard(Error('no fast 3D here, showing the page without the board'))]);
+  await Promise.all([wait(intro ? 1150 : 0), fast3D() ? Promise.race([import('./board.js?v=4').then(m => m.start()).catch(noBoard), wait(1500)]) : noBoard(Error('no fast 3D here, showing the page without the board'))]);
   name.textContent = word; root.classList.remove('intro'); root.classList.add('ready');
 });
 })();
