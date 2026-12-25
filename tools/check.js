@@ -1,4 +1,4 @@
-// node tools/check.js [address] [part 0-3]  Run the parts side by side. Needs Playwright.
+// node tools/check.js [address] [part 0-4]  Run the parts side by side. Needs Playwright.
 const {chromium} = require('playwright');
 const URL0 = process.argv[2] || 'http://localhost:8126/', only = process.argv[3];
 let bad = 0; const ok = (c, m) => { if (!c) bad++; console.log((c ? 'ok   ' : 'FAIL ') + m); };
@@ -39,6 +39,24 @@ const args = ['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swifts
           await to(p, 'JAY.T.faq + JAY.H*.25', 1600); ok((await tall())[1] > .32, 'whole board shows beside the questions'); await to(p, 'JAY.T.board', 1600); ok((await tall())[0] > .25, 'whole board shows on the canvas'); }
         await to(p, 'JAY.T.light + 850', 1500); const a = (await px())[1]; await to(p, 'JAY.T.toolkit - 100', 1500); ok((await px())[1] > a + 20, 'board slides along the slope'); { let gap = 0; for (const u of [.1, .5, .9]) { await to(p, `JAY.T.light + JAY.H*.65 + 1400*${u}`, 1300); gap = Math.max(gap, await p.evaluate(() => new Promise(r => requestAnimationFrame(() => { const c = document.createElement('canvas'); c.width = 500; c.height = 312; const x = c.getContext('2d'); x.drawImage(document.querySelector('#board'), 0, 0, 500, 312); const d = x.getImageData(0, 0, 500, 312).data; let low = -99; for (let i = 3; i < d.length; i += 4) if (d[i] > 200) { const k = i >> 2, X = k % 500, Y = k/500 | 0; low = Math.max(low, Y*2 - (JAY.ty + JAY.slope*X/500)); } r(Math.abs(low)); })))); } ok(gap < 14, 'wheels touch the slope, ' + gap.toFixed(1) + 'px'); } ok(!p.errs.length, 'no errors ' + p.errs);
         const big = await open({viewport:{width:1920, height:1080}}, '?board=1'); const seen = async f => { await to(big, f, 300); await big.waitForFunction(() => Math.abs(JAY.y - scrollY) < 1, null, {timeout:20000}); await big.waitForTimeout(1200); return (await px(big))[1]; }, c = await seen('JAY.T.shrink + 140'); ok(Math.abs(await seen('JAY.T.shrink + 152') - c) < 2, 'big screen: the board does not jump beside the questions'); }];
+  // the turning projects, the shuffling links and the second pictures
+  parts.push(async () => {
+    for (const [w, h, isMobile] of [[1440, 810], [1200, 750], [2200, 900], [844, 390], [390, 844, true], [320, 568, true]]) { const p = await open({viewport:{width:w, height:h}, isMobile, hasTouch:isMobile}), wrong = [];
+      for (let i = 0; i < 7; i++) { await to(p, `JAY.T.work + (JAY.T.proof - JAY.T.work)*${i}/7`, 1000); const r = await p.evaluate(i => { const e = document.querySelectorAll('.item')[i], box = q => e.querySelector(q).getBoundingClientRect(), a = box('h3'), b = box('.pic'), c = e.getBoundingClientRect(); return {fits:c.left >= 0 && c.right <= innerWidth && c.top > 40 && b.bottom < innerHeight, mid:Math.abs(c.left + c.right - innerWidth) < 12, clear:a.right <= b.left + 4 || b.right <= a.left + 4 || a.bottom <= b.top + 12}; }, i); if (!r.fits || !r.mid || !r.clear) wrong.push([i, r]); }
+      ok(!wrong.length, `${w}: every project sits in the middle, fits, and its name is not covered ` + JSON.stringify(wrong));
+      await to(p, 'JAY.T.work + (JAY.T.proof - JAY.T.work)*1.5/7', 1200); const m = await p.evaluate(() => [1, 2].map(i => { const m = new DOMMatrix(getComputedStyle(document.querySelectorAll('.item')[i]).transform); return [m.m41, m.m43, m.m13]; }));
+      ok(m[0][0] < 0 && m[1][0] > 0 && m[0][1] > 20 && m[1][1] > 20 && m[0][2]*m[1][2] < 0, `${w}: projects turn in a circle ` + m.map(x => x.map(Math.round))); ok(!p.errs.length, `${w}: no errors ` + p.errs); await p.context().close(); }
+    const p = await open({viewport:{width:1280, height:800}, permissions:['clipboard-read','clipboard-write']}), text = s => p.$eval(s, e => e.textContent);
+    const mixes = async (s, was) => { const b = await (await p.$(s)).boundingBox(); await p.mouse.move(5, 400); await p.mouse.move(b.x + b.width/2, b.y + b.height/2); let seen = 0; for (let i = 0; i < 12; i++) { await p.waitForTimeout(20); if (await text(s) !== was) seen++; } await p.waitForTimeout(450); return seen > 0 && await text(s) === was; };
+    for (const [i, n] of ['Work', 'Proof', 'Toolkit', 'About', 'FAQ', 'Contact'].entries()) ok(await mixes(`header nav a:nth-child(${i + 1})`, n), n + ' shuffles and comes back');
+    await to(p, 'JAY.T.work', 1500); const b = await (await p.$('.item .f')).boundingBox(), lit = () => p.evaluate(() => { const c = document.querySelector('.f canvas'); if (!c) return 0; const d = c.getContext('2d').getImageData(0, 0, 960, 600).data; let n = 0; for (let i = 3; i < d.length; i += 4) n += d[i] > 200; return n/576000; });
+    await p.mouse.move(b.x + 100, b.y + 100); await p.waitForTimeout(700); await p.mouse.move(b.x + 130, b.y + 110, {steps:4}); await p.waitForTimeout(700); const open1 = await lit(); ok(open1 > .03 && open1 < .5, 'a second picture shows round the mouse ' + open1.toFixed(3));
+    await p.mouse.move(5, 780); await p.waitForTimeout(2200); ok(await lit() === 0, 'and closes again');
+    ok(await p.evaluate(async () => (await Promise.all(PROJECTS.map(p => fetch(`img/${p.id}-2.webp`)))).every(r => r.ok)), 'all second pictures are there');
+    await to(p, 'JAY.T.foot + JAY.H', 1800); ok(await mixes('.mail', 'jay27071011@gmail.com'), 'the big email shuffles and comes back');
+    for (const [i, n] of ['Work', 'Proof', 'Toolkit', 'About', 'FAQ', 'Contact'].entries()) ok(await mixes(`footer .ls a:nth-of-type(${i + 1})`, n), 'footer ' + n);
+    ok(!/konrad|design after/i.test(await text('footer')), 'no design credit'); await p.mouse.move(5, 400); await p.click('.mail'); await p.waitForTimeout(500); ok(await text('.mail') === 'Address copied', 'a click in the middle of a shuffle still says copied'); await p.waitForTimeout(1600); ok(await text('.mail') === 'jay27071011@gmail.com', 'and the address returns');
+    ok(!p.errs.length, 'no errors ' + p.errs); });
   for (let i = 0; i < parts.length; i++) if (only === undefined || +only === i) await parts[i]();
   console.log(bad ? bad + ' failed' : 'all passed'); await b.close(); process.exit(bad ? 1 : 0);
 })();

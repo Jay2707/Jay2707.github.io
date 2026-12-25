@@ -10,7 +10,7 @@ const PROOF = [
 const FACTS = [['Studying',['B.Tech CSE (AI-ML), VIT Bhopal University']],['Internships',['InAmigos Foundation, data analytics and web development','VOIS internship, completed','Emerging Technologies, 4 weeks, Edunet Foundation with AICTE and IBM SkillsBuild']],['Certificates',['Cloud Computing, NPTEL (IIT Kharagpur)','AI-ML, VITyarthi','Python Programming, VITyarthi']],['Club',['UI/UX Club, PR and outreach']]];
 const TILES = ['Work','Work','Proof','Proof','Services','Toolkit','FAQ','Your build'];
 
-$('.track').innerHTML = PROJECTS.map((p, i) => `<article class="item"><button data-i="${i}" aria-haspopup="dialog"><p class="k"><span><b>(${two(i + 1)})</b> ${p.kind} — ${MON[p.m]} ${p.y}</span><span>${p.stack.replaceAll(', ', ' · ')}</span></p><h3>${p.title}</h3><div class="pic"><div class="f"><img src="img/${p.id}.webp" alt=""></div><span class="go">Open →</span><img class="ref" src="img/${p.id}.webp" alt="" aria-hidden="true"></div></button></article>`).join('');
+$('.track').innerHTML = PROJECTS.map((p, i) => `<article class="item"><button data-i="${i}" aria-haspopup="dialog"><p class="k"><span><b>(${two(i + 1)})</b> ${p.kind} — ${MON[p.m]} ${p.y}</span><span>${p.stack.replaceAll(', ', ' · ')}</span></p><h3${p.title.length > 15 ? ' class="two"' : ''}>${p.title}</h3><div class="pic"><div class="f"><img src="img/${p.id}.webp" alt=""></div><span class="go">Open →</span><img class="ref" src="img/${p.id}.webp" alt="" aria-hidden="true"></div></button></article>`).join('');
 $('.rev ol').innerHTML = PROOF.map(([t, a, b, w], i) => `<li><p class="k">${two(i + 1)} / ${two(PROOF.length)}</p><p class="lead"><b>${a}</b> ${b}</p><p><b>${t}</b> · ${w}</p></li>`).join('');
 $('.light dl').innerHTML = TOOLS.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
 $('.cols dl').innerHTML = FACTS.map(([k, v]) => `<div><dt>${k}</dt>${v.map(x => `<dd>${x}</dd>`).join('')}</div>`).join('');
@@ -22,22 +22,30 @@ const show = i => { const p = PROJECTS[i], n = (i + 1) % PROJECTS.length;
   dlg.innerHTML = `<div class="case"><img src="img/${p.id}.webp" alt=""><div><p class="k"><b>${p.kind}</b> · ${MON[p.m]} ${p.y}</p><h2 id="ct">${p.title}</h2><p>${p.text}</p><ul>${p.points.map(x => `<li>${x}</li>`).join('')}</ul><p class="k">${p.stack}</p><div class="to">${p.links.map(([t, u]) => `<a href="${u}" target="_blank" rel="noopener">${t} ↗</a>`).join('')}</div><div class="nx"><button data-x>Close</button><button data-i="${n}">Next: ${PROJECTS[n].title} →</button></div></div></div>`;
   dlg.scrollTop = 0; if (!dlg.open) dlg.showModal(); };
 addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (b) show(+b.dataset.i); else if (e.target === dlg || e.target.closest('[data-x]')) dlg.close(); });
+/* on hover the letters of a link shuffle, then settle back into the same words from left to right */
+const busy = new Map(), settle = a => { const b = busy.get(a); if (!b) return; cancelAnimationFrame(b.id); b.nodes.forEach((n, i) => n.nodeValue = b.text[i]); busy.delete(a); };
+const other = c => { const x = String.fromCharCode(65 + Math.random()*26); return /\d/.test(c) ? Math.random()*10 | 0 : /[A-Z]/.test(c) ? x : /[a-z]/.test(c) ? x.toLowerCase() : c; };
+function shuffle(a) {
+  settle(a); const w = document.createTreeWalker(a, NodeFilter.SHOW_TEXT), nodes = []; while (w.nextNode()) nodes.push(w.currentNode);
+  const text = nodes.map(n => n.nodeValue), all = text.join('').length, ms = clamp(all*20, 240, 420), t0 = performance.now(), b = {nodes, text}; let drawn = 0; busy.set(a, b);
+  const step = t => { if (t - t0 >= ms) return settle(a); b.id = requestAnimationFrame(step); if (t - drawn < 32) return; drawn = t; let k = -Math.floor((t - t0)/ms*all); nodes.forEach((n, i) => n.nodeValue = [...text[i]].map(c => k++ < 0 ? c : other(c)).join('')); };
+  b.id = requestAnimationFrame(step); }
+if (LIVE) addEventListener('pointerover', e => { const a = e.target.closest('a,.nx button'); if (a && e.pointerType === 'mouse' && !a.contains(e.relatedTarget)) shuffle(a); });
 /* email links also copy the address, for anyone without a mail app */
-$$('a[href^="mailto:"]').forEach(a => a.addEventListener('click', () => navigator.clipboard?.writeText(a.href.slice(7)).then(() => { if (a.dataset.was) return; a.dataset.was = a.textContent; a.textContent = 'Address copied'; setTimeout(() => { a.textContent = a.dataset.was; delete a.dataset.was; }, 1600); }, () => {})));
+$$('a[href^="mailto:"]').forEach(a => a.addEventListener('click', () => navigator.clipboard?.writeText(a.href.slice(7)).then(() => { if (a.dataset.was) return; settle(a); a.dataset.was = a.textContent; a.textContent = 'Address copied'; setTimeout(() => { a.textContent = a.dataset.was; delete a.dataset.was; }, 1600); }, () => {})));
 const tick = () => $('#clock').textContent = new Date().toLocaleTimeString('en-GB', {timeZone:'Asia/Kolkata'}); tick(); setInterval(tick, 1000);
 
 if (LIVE) (() => {
 const root = document.documentElement, L = {}; for (const n of ['hero','quote','work','rev','steps','light','grid','sheet','aside','street','next']) L[n] = $('.' + n); L.foot = $('footer');
 const track = $('.track'), items = $$('.item'), fig = $('.rev figure'), tag = $('.rev .tag'), quotes = $('.rev ol'), steps = $$('.steps li'), stepBox = $('.steps ol'), inner = $('.sheet>.in'), tiles = $$('.tile'), base = $('.base'), nav = $$('header nav a');
-let W, H, ph, mid, xEnd, T, sheetH, figH, revH, G, Rw, end;
+let W, H, ph, R, T, sheetH, figH, revH, G, Rw, end;
 const JAY = window.JAY = {p:0, n:items.length, y:0, v:0, ty:0, slope:0};
 /* T holds the scroll position where each scene starts */
 function measure() {
   const keep = T && Object.keys(T).findLast(k => T[k] <= scrollY), part = keep ? (scrollY - T[keep])/H : 0;
   W = innerWidth; H = $('.stage').clientHeight; ph = W < 760; JAY.W = W; JAY.H = H; JAY.ph = ph;
-  track.style.transform = 'none'; items.forEach(e => e.style.transform = 'none'); mid = items.map(e => e.offsetLeft + e.offsetWidth/2);
+  R = W*(ph ? .8 : .68); items.forEach(e => { const h = $('h3', e); h.style.fontSize = ''; const w = h.offsetWidth, rest = ph ? 0 : e.offsetWidth - w; h.style.fontSize = parseFloat(getComputedStyle(h).fontSize)*Math.min(1, (W*(ph ? .84 : .88) - rest)/w) + 'px'; });   // every project fits the screen
   sheetH = inner.offsetHeight; figH = fig.offsetHeight; revH = quotes.offsetHeight + (ph ? figH + H*.12 : 0);
-  xEnd = mid.at(-1) + items.at(-1).offsetWidth/2 + W*.62;
   T = {top:0}; T.work = H*1.1; T.proof = T.work + (ph ? 470 : 680)*items.length; T.rev = T.proof + H*1.1; T.steps = T.rev + revH + H*.95; T.light = T.steps + 1300; T.toolkit = T.light + H*.65 + 1400; T.sheet = T.toolkit + H*1.6; JAY.slope = ph ? W*.5 : H*.51; L.light.style.setProperty('--sl', JAY.slope + 'px'); T.about = T.sheet + H*.55; T.faq = T.about + $('.faq').offsetTop - H*.02; T.shrink = T.about + sheetH - H; T.board = T.shrink + 900; T.aside = T.board + 900; T.zoom = T.aside + 1100; T.contact = T.zoom + 1000; T.foot = T.contact + H*.45; end = T.foot + H;
   document.body.style.height = end + H + 'px'; JAY.T = T; JAY.faqTop = $('.faq').offsetTop; JAY.faqList = $('.faq ol').offsetTop; JAY.sheetH = sheetH;
   const w = W*(ph ? .2 : .186), h = w*(ph ? 1.6 : .625), gx = W*(ph ? .035 : .0305), left = (W - 4*w - 3*gx)/2, top = H*(ph ? .19 : .182); G = i => [left + (i % 4)*(w + gx), top + (i > 3)*(h + H*(ph ? .045 : .07)), w, h];
@@ -51,11 +59,12 @@ function frame(t) {
   requestAnimationFrame(frame); const dt = Math.min(.1, (t - last)/1000); last = t; const goal = Math.min(scrollY, end); cur += (goal - cur)*(1 - Math.exp(-dt*8)); if (Math.abs(goal - cur) < .3) cur = goal; const y = cur; JAY.y = y; JAY.v = goal - y;
 
   if (on('hero', y < H*.95)) put(L.hero, 0, -y);
-  // projects: the row slides by, turned a little like the inside of a drum
-  const x = mix(mid[0], xEnd, pr(y, T.work, T.proof)), come = ease(pr(y, H*.7, H*1.15));
-  if (on('work', y > H*.7 && y < T.proof)) { put(track, W/2 - x, 0); L.work.style.opacity = come;
-    items.forEach((e, i) => { const d = (mid[i] - x)/W; e.style.transform = `rotateY(${clamp(-d*13, -24, 24)}deg) translateZ(${-Math.abs(d)*170 - (1 - come)*650}px)`; e.style.opacity = clamp(1.55 - Math.abs(d)*1.05, .12, 1); e.style.visibility = Math.abs(d) > 1.9 ? 'hidden' : 'inherit'; }); }
-  const near = mid.findIndex(m => m > x); JAY.p = near < 0 ? items.length - 1 : near ? near - 1 + (x - mid[near - 1])/(mid[near] - mid[near - 1]) : 0;
+  // projects: they hang on the inside of a big drum around you, and scrolling turns it
+  const at0 = pr(y, T.work, T.proof)*items.length, come = ease(pr(y, H*.7, H*1.15)); JAY.p = Math.min(at0, items.length - 1);
+  if (on('work', y > H*.7 && y < T.proof)) { L.work.style.opacity = Math.min(come, pr(y, T.proof, T.proof - 160));
+    items.forEach((e, i) => { const a = i - at0, d = Math.abs(a), [k, h, pic] = e.firstElementChild.children; e.style.visibility = d > 1.2 ? 'hidden' : 'inherit'; if (d > 1.2) return;
+      e.style.transform = `translateZ(${R - (1 - come)*650}px) rotateY(${-a*1.175}rad) translateZ(${-R}px)`; k.style.opacity = h.style.opacity = ease(clamp(1 - d*1.25));
+      pic.style.filter = d < .02 ? 'none' : `brightness(${clamp(1.02 - d*.6, .2)}) grayscale(${clamp(d*1.3)})`; }); }
   // the headline waits until the last project has left the screen
   if (on('quote', y > T.proof && y < T.rev + H*.35)) { L.quote.style.opacity = Math.min(pr(y, T.proof, T.proof + H*.3), 1 - pr(y, T.rev, T.rev + H*.3)); put(L.quote, 0, (1 - ease(pr(y, T.proof, T.proof + H*.35)))*H*.07 - pr(y, T.rev, T.rev + H*.35)*H*.12); }
   // competitions scroll on the right while the picture waits on the left
@@ -83,12 +92,29 @@ function frame(t) {
   const at = nav.findLast(e => y >= T[e.hash.slice(1)] - H*.3 + (e.hash === '#proof' ? H*.3 : 0)), h = at?.hash || ''; if (h !== hot) { hot = h; nav.forEach(e => e === at ? e.setAttribute('aria-current', 'true') : e.removeAttribute('aria-current')); }
 }
 /* menu links and keyboard focus move the scroll position */
-const SPOT = {top:() => 0, work:() => T.work + H*.06, proof:() => T.proof + H*.5, toolkit:() => T.toolkit + H*.9, about:() => T.about + H*.02, faq:() => T.faq, contact:() => T.contact + H*.1};
+const SPOT = {top:() => 0, work:() => T.work, proof:() => T.proof + H*.5, toolkit:() => T.toolkit + H*.9, about:() => T.about + H*.02, faq:() => T.faq, contact:() => T.contact + H*.1};
 const go = h => { const f = SPOT[h.slice(1)]; if (f) scrollTo({top:f(), behavior:'instant'}); return !!f; };
 const menu = $('.menu'), open = v => { root.classList.toggle('menu-open', v); menu.setAttribute('aria-expanded', v); menu.textContent = v ? 'Close ×' : 'Menu ↓'; };
 menu.addEventListener('click', () => open(!root.classList.contains('menu-open'))); addEventListener('keydown', e => { if (e.key === 'Escape') open(false); });
 addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (a) open(false); if (a && go(a.hash)) { e.preventDefault(); history.replaceState(null, '', a.hash === '#top' ? '#' : a.hash); const s = $(a.hash); s.tabIndex = -1; setTimeout(() => s.focus({preventScroll:true}), 900); } });
-items.forEach((e, i) => e.addEventListener('focusin', () => { if ($('button', e).matches(':focus-visible')) scrollTo({top:T.work + (mid[i] - mid[0])/(xEnd - mid[0])*(T.proof - T.work), behavior:'instant'}); }));
+items.forEach((e, i) => e.addEventListener('focusin', () => { if ($('button', e).matches(':focus-visible')) scrollTo({top:mix(T.work, T.proof, i/items.length), behavior:'instant'}); }));
+/* a soft spot follows the mouse over a project and shows its second picture, then slowly closes */
+if (matchMedia('(hover:hover)').matches) (() => {
+  const X = 160, Y = 100, view = document.createElement('canvas'), spot = document.createElement('canvas'), v = view.getContext('2d'), s = spot.getContext('2d'), px = s.createImageData(X, Y), heat = new Float32Array(X*Y), alt = [];
+  spot.width = X; spot.height = Y; view.width = 960; view.height = 600; let at = null, to = null, size = 0, pic = -1, id = 0, last = 0;
+  const draw = t => { const dt = Math.min(.05, (t - last)/1000); last = t; if (dlg.open) to = null; size = to ? size + (1 - size)*(1 - Math.exp(-dt*7)) : 0; let warm = 0;
+    const fade = Math.exp(-dt/.9), r2 = (26*size) ** 2 + 1, dx = to ? to.x - at.x : 0, dy = to ? to.y - at.y : 0, len = dx*dx + dy*dy || 1, w = t/1000;
+    for (let i = 0, y = 0; y < Y; y++) for (let x = 0; x < X; x++, i++) { let h = heat[i]*fade;
+      if (to) { const u = clamp(((x - at.x)*dx + (y - at.y)*dy)/len), ex = x - at.x - dx*u, ey = y - at.y - dy*u; h = Math.max(h, 1 - (ex*ex + ey*ey)/r2*.5); }
+      heat[i] = h; if (h > warm) warm = h; px.data[i*4 + 3] = h < .3 ? 0 : 255*ease(clamp((h + .07*(Math.sin(x*.13 + w*1.3) + Math.sin(y*.17 - w*1.1 + x*.05)) - .42)/.16)); }
+    at = to; s.putImageData(px, 0, 0); v.globalCompositeOperation = 'copy'; v.drawImage(spot, 0, 0, 960, 600); v.globalCompositeOperation = 'source-in'; if (alt[pic].complete && alt[pic].naturalWidth) v.drawImage(alt[pic], 0, 0, 960, 600); else v.clearRect(0, 0, 960, 600);
+    id = to || warm > .3 ? requestAnimationFrame(draw) : 0; };
+  track.addEventListener('pointermove', e => { const f = e.target.closest('.f'); if (!f || e.pointerType !== 'mouse') return; const n = +f.closest('[data-i]').dataset.i;
+    if (!alt.length) PROJECTS.forEach(p => { const i = new Image(); i.src = `img/${p.id}-2.webp`; alt.push(i); });
+    if (n !== pic) { pic = n; heat.fill(0); at = null; size = 0; f.append(view); }
+    to = {x:e.offsetX/e.target.offsetWidth*X, y:e.offsetY/e.target.offsetHeight*Y}; at ||= to; if (!id) { last = performance.now(); id = requestAnimationFrame(draw); } });
+  track.addEventListener('pointerout', e => { if (e.target.closest('.f') && !e.relatedTarget?.closest?.('.f')) to = at = null; });
+})();
 /* pictures follow the mouse on the first page */
 let lx = 0, ly = 0, nth = 0; addEventListener('pointermove', e => { if (e.pointerType !== 'mouse' || cur > H*.3 || Math.hypot(e.clientX - lx, e.clientY - ly) < 90 || root.classList.contains('intro')) return; lx = e.clientX; ly = e.clientY; const i = new Image(); i.src = `img/${PROJECTS[nth++ % PROJECTS.length].id}.webp`; i.alt = ''; i.style.cssText = `left:${lx - 128}px;top:${ly + cur - 80}px`; i.onanimationend = () => i.remove(); $('.trail').append(i); });
 
