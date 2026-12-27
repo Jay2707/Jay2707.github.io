@@ -13,6 +13,34 @@ const PROJECTS = [
    text:'Check what an AI wrote before you send it. Hunch ties each sentence to its line in the source document, and shows which ones hold, which say something else and which aren’t there at all.',
    points:['Runs in the browser, with no account and no server','Caught 99% of changed numbers and dates in a test on real AI summaries','Still misses subtle mistakes, such as two names swapped'],
    links:[['Open the live app','https://jay2707.github.io/hunch/'],['View on GitHub',GH+'hunch']]},
+  {id:'linnet', title:'Linnet', kind:'Small language model', stack:'Python, PyTorch, JavaScript', y:2026, m:12,
+   text:'A small GPT built by hand, from the tokenizer and the transformer to the training loop. It learned to write short children’s stories, and it runs in your browser.',
+   points:['6.95 million parameters, trained on 4 CPU cores in 159 minutes','Point at any word to see what else it could have written','Its stories are simple, and they sometimes wander'],
+   links:[['Open the live app','https://jay2707.github.io/linnet/'],['View on GitHub',GH+'linnet']]},
+  {id:'foreshock', title:'Foreshock', kind:'Server failure warning', stack:'Python, PyTorch, JavaScript', y:2026, m:12,
+   text:'Learns how each server normally behaves and warns when it starts to drift. Scroll through a real server’s last hours on the page, or overload your own device and watch it notice.',
+   points:['Caught 75% of 117 recorded incidents; tuned alert rules caught 43%','Two models work together: an Isolation Forest and an autoencoder','Tested on recordings, not beside a live system'],
+   links:[['Open the live app','https://jay2707.github.io/foreshock/'],['View on GitHub',GH+'foreshock']]},
+  {id:'shoal', title:'Shoal', kind:'Card fraud detection', stack:'Python, FastAPI, LightGBM', y:2026, m:12,
+   text:'Card fraud you can see. Every payment is a fish, and fraud swims against the shoal. Behind it are a scoring model, a rules engine and case work for the payments a person has to judge.',
+   points:['Flagged 84% of fraud and 0.8% of genuine payments in its test','Every score comes with its reasons','All payments are simulated, and the live demo is a recording'],
+   links:[['Open the live app','https://jay2707.github.io/shoal/'],['View on GitHub',GH+'shoal']]},
+  {id:'coldfeet', title:'Cold Feet', kind:'Customer churn finder', stack:'JavaScript, Node.js', y:2026, m:12,
+   text:'Drop in a customer file and get it back with a risk and the reasons for every customer. It cleans the columns, builds better ones, trains a model and tests it on customers it has never seen.',
+   points:['Level with XGBoost on bank customers, and just behind it on telecom','Runs in the browser, so the file is never uploaded','Finds who may leave, not who an offer would persuade'],
+   links:[['Open the live app','https://jay2707.github.io/cold-feet/'],['View on GitHub',GH+'cold-feet']]},
+  {id:'signalbox', title:'Signalbox', kind:'AI agent control room', stack:'Node.js, Claude API, Three.js', y:2026, m:12,
+   text:'Run teams of AI agents and steer what they do. Each workflow is a small 3D railway: agents drive the trains, steps are stations, and a signal stops the train when a person has to decide.',
+   points:['Approve, edit or send back work before it goes on','Budgets, schedules, replays and tests for each workflow','The live demo runs simulated agents'],
+   links:[['Open the live app','https://jay2707.github.io/signalbox/'],['View on GitHub',GH+'signalbox']]},
+  {id:'jackfield', title:'Jackfield', kind:'AI agent builder', stack:'Next.js, LangGraph, PostgreSQL', y:2026, m:12,
+   text:'An agent builder that works like a modular synth. Models, tools and memory are modules joined by patch cables, so you can swap the model and keep the agent.',
+   points:['Works with Claude, OpenAI, Gemini or a local model','Built so a run still finishes if its worker is killed halfway','Turns an agent into a REST API and an MCP server'],
+   links:[['Watch the demo',GH+'jackfield/blob/main/docs/jackfield-demo.mp4'],['View on GitHub',GH+'jackfield']]},
+  {id:'sluice', title:'Sluice', kind:'Gateway for AI models', stack:'Python, FastAPI, Redis', y:2026, m:12,
+   text:'One gate for every AI call a team makes. When a provider fails, the next one answers, and every team stays within its own budget and limits.',
+   points:['In its demo, all 3,351 accepted requests got an answer despite outages','Adds about 2 ms to each request','Tested with Ollama, and with stand-ins for OpenAI and Claude'],
+   links:[['View on GitHub',GH+'sluice']]},
   {id:'brics', title:'BRICS Climate', kind:'Early-warning web app', stack:'React, TypeScript, MySQL', y:2026, m:8,
    text:'A warning desk for smoke and bad air that crosses borders. Local reports are checked, turned into a briefing, and sent only after a person approves them. A hackathon prototype.',
    points:['Five cities and five roles, checked on the server','No alert goes out without a recorded approval','Typed from the database to the screen'],
@@ -40,10 +68,10 @@ const PROJECTS = [
 ];
 const TOOLS = [
   ['Languages','Python, Java, C, C++, JavaScript, TypeScript'],
-  ['AI and ML','Gemini, Groq, OpenAI, watsonx, LlamaIndex, TensorFlow, ONNX Runtime'],
+  ['AI and ML','Gemini, Groq, OpenAI, watsonx, LlamaIndex, LangGraph, PyTorch, TensorFlow, LightGBM, ONNX Runtime'],
   ['Web','HTML, CSS, React, Next.js, Tailwind CSS, Framer Motion'],
-  ['Backend','Node.js, Express, REST APIs, SQL, MySQL'],
-  ['Tools','Git, GitHub, Vite, Vercel, Streamlit, IBM Cloud']
+  ['Backend','Node.js, Express, FastAPI, REST APIs, SQL, MySQL, PostgreSQL, Redis'],
+  ['Tools','Git, GitHub, Docker, Vite, Vercel, Streamlit, IBM Cloud']
 ];
 const PATH = [
   ['Experience',[
