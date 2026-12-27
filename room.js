@@ -54,7 +54,7 @@ function drawSection(i) {
   root.querySelectorAll('.thumbs button').forEach((b, k) => b.toggleAttribute('aria-current', k === i));
   const kids = [h('h2', '', s.title)];
   if (s.rows) for (const [a, b, u] of s.rows) { const d = h('div', 'r'); d.append(h('dt', '', a)); const v = h('dd', '', u ? null : b); if (u) v.append(link(b, u)); d.append(v); kids.push(d); }
-  else { const b = h('button', 'btn', 'Open the shelf'); b.onclick = () => go('shelf'); kids.push(h('p', 'n', `${P} projects, from a voice assistant to a stadium.`), b); }
+  else { const b = h('button', 'btn', 'Open the shelf'); b.onclick = () => go('shelf'); kids.push(h('p', 'n', 'From a voice assistant to a stadium.'), b); }
   if (s.note) kids.push(h('p', 'n', s.note));
   swap($('.pagetext'), kids);
 }
