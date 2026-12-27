@@ -49,23 +49,23 @@ const PROJECTS = [
    text:'Upload a photo of a sick plant, find out what is wrong and how to treat it. A university project by a team of six, started from a credited open-source app.',
    points:['Plant.id identifies the disease from the photo','A language model writes natural and organic treatments','Includes a voice assistant and a weather dashboard'],
    links:[['View on GitHub',GH+'Precision-Agriculture']]},
-  {id:'edusimplify', title:'EduSimplify AI', kind:'Study assistant', stack:'IBM watsonx, Express', y:2026, m:9, color:'#3a3557', ink:'#e8dcc0',
+  {id:'edusimplify', hide:true, title:'EduSimplify AI', kind:'Study assistant', stack:'IBM watsonx, Express', y:2026, m:9, color:'#3a3557', ink:'#e8dcc0',
    text:'Paste in a hard piece of course text and get it back at the level you need, from elementary school to graduate. It then quizzes you on what you read.',
    points:['Five education levels','Writes multiple-choice questions from the simplified text','Caches access tokens and limits requests to keep costs down'],
    links:[['View on GitHub',GH+'CourseContentSimplificationAgent']]},
-  {id:'fintrack', title:'FinTrack', kind:'Desktop finance app', stack:'Java, Swing', y:2026, m:9, color:'#ecdfc2', ink:'#23483f',
+  {id:'fintrack', hide:true, title:'FinTrack', kind:'Desktop finance app', stack:'Java, Swing', y:2026, m:9, color:'#ecdfc2', ink:'#23483f',
    text:'Tracks income, spending and budgets, and warns you the moment you go over a limit. Built for my Programming in Java course.',
    points:['A command line and a desktop app share the same logic','Budget alerts built with the observer pattern','Salted password hashing, and a simple forecast of next month'],
    links:[['View on GitHub',GH+'fintrack']]},
-  {id:'chatwithcode', title:'Chat with Code', kind:'Code search with AI', stack:'Python, LlamaIndex, Streamlit', y:2026, m:3, color:'#262b3f', ink:'#d98a57',
+  {id:'chatwithcode', hide:true, title:'Chat with Code', kind:'Code search with AI', stack:'Python, LlamaIndex, Streamlit', y:2026, m:3, color:'#262b3f', ink:'#d98a57',
    text:'Point it at a GitHub repository and ask questions about the code in plain English. It finds the right files first, then answers from them.',
    points:['Splits code by its structure, not by line count','Searches by meaning and answers with Qwen3-Coder','Checks each answer with Cleanlab Codex'],
    links:[['View on GitHub',GH+'Chat-with-Code']]},
-  {id:'jarvis', title:'Jarvis', kind:'Voice assistant', stack:'Python, OpenAI API', y:2025, m:11, color:'#5b2a33', ink:'#f0dfc5',
+  {id:'jarvis', hide:true, title:'Jarvis', kind:'Voice assistant', stack:'Python, OpenAI API', y:2025, m:11, color:'#5b2a33', ink:'#f0dfc5',
    text:'Say its name and it wakes up. Jarvis opens websites, plays songs, reads the news and answers questions out loud.',
    points:['Listens for a wake word','Google speech recognition in, gTTS voice out','Hands open questions to the OpenAI API'],
    links:[['View on GitHub',GH+'Jarvis']]}
-];
+].filter(p => !p.hide);   // take out hide:true to show a project again
 const SECTIONS = [
   {id:'projects', title:'Projects'},
   {id:'about', title:'About', rows:[['Name','Jay Prajapati'],['Role','AI-ML Developer'],['Studying','B.Tech CSE (AI-ML), VIT Bhopal'],['From','Himatnagar, Gujarat'],['Focus','AI web apps, full stack'],['Off screen','Sketching, digital art, basketball, competitive coding']],
